@@ -391,7 +391,7 @@ There is no debouncing for the `switchx?` words.
 ## Push Buttons
 
 Debounced push buttons. 8 simple push buttons e.g. used for the PPP and the egg timer or push button 5x7 matrix with 
-35 buttons e.g. for the calculator. `button` and `button?` 
+35 buttons e.g. for the calculator. `button` and `button?` work like `key` and `key?` and can be redirected too.
 
 ### Simple Buttons
 8 input ports with with pull up resistors and polled every 20 ms.
