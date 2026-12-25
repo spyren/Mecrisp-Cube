@@ -202,7 +202,7 @@ If you want something similar to an SIGINT, replace the assert `ASSERT_nonfatal(
 with `osThreadFlagsSet()` or `osEventFlagsSet()` to inform your application thread. 
 
 [uart.c](https://github.com/spyren/Mecrisp-Cube/blob/master/peripherals/uart.c)
-<pre>
+```c
 /**
   * @brief
   * 	Function implementing the UART Rx thread.
@@ -243,4 +243,4 @@ static void UART_RxThread(void *argument) {
 		}
 	}
 }
-</pre>
+```
