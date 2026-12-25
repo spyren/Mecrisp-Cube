@@ -395,11 +395,19 @@ Debounced push buttons. 8 simple push buttons e.g. used for the PPP and the egg 
 35 buttons e.g. for the calculator.
 
 ### Simple Buttons
-8 input ports with with pull up resistors and interrupt.
+8 input ports with with pull up resistors and polled every 20 ms.
+  * BUTTON H,	D9
+  * BUTTON G,	D8
+	* BUTTON F,	D7
+	* BUTTON E,	D1 (Firefly D6)
+	* BUTTON D,	D5
+	* BUTTON C,	D4
+	* BUTTON B,	D3 (Firefly D0)
+	* BUTTON A,	D2
 
 ### Matrix Buttons
-Columns are input ports with pull up resistors and interrupts,
-rows are open drain output ports.
+Columns are input ports with pull up resistors and interrupts.
+Rows are open drain output ports. 
 
 ```
           C0       C1       C2       C3       C4
