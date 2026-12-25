@@ -389,6 +389,57 @@ switch1? .
 The result is _0_. But if you press and hold the OK Button, the result will be _-1_. 
 There is no debouncing for the `switchx?` words.
 
+## Push Buttons
+
+Debounced push buttons. 8 simple push buttons e.g. used for the PPP and the egg timer or push button 5x7 matrix with 
+35 buttons e.g. for the calculator.
+
+### Simple Buttons
+8 input ports with with pull up resistors and interrupt.
+
+### Matrix Buttons
+Columns are input ports with pull up resistors and interrupts,
+rows are open drain output ports.
+
+```
+          C0       C1       C2       C3       C4
+      +--------+--------+--------+--------+--------+
+      | Pi     | 1/x    | x^2    | LOG    | LN     |
+      | R/S    | y^x    | SQRT   | 10^x   | e^x    |  R0
+      | A      | B      | C      | D      | E      |
+      | R/S    | SL     | SR     | RL     | RR     |
+      +--------+--------+--------+--------+--------+
+      | STO    | RCL    | SIN    | COS    | TAN    |
+      | CEIL   | FLOOR  | ASIN   | ACOS   | ATAN   |  R1
+      | STO    | RCL    |        |        | F      |
+      |        | SLn    | SRn    |        |        |
+      +--------+--------+--------+--------+--------+
+      | ENTER  | SWAP   | -      | E      | BS     |
+      | DUP    | ROT    | ABS    | F>S    | CLx    |  R2
+      | ENTER  | SWAP   | -      | E      | BS     |
+      | DUP    | ROT    | ABS    | S>F    | CLx    |
+      +--------+--------+--------+--------+--------+
+      | CLOCK  | 7      | 8      | 9      | /      |
+      | FLOAT  | HEX    | DEC    | OCT    | BIN    |  R3
+      | CLOCK  | 7      | 8      | 9      | /      |
+      | FLOAT  | HEX    | DEC    | OCT    | BIN    |
+      +--------+--------+--------+--------+--------+
+      | CALC   | 4      | 5      | 6      | *      |
+      | TERM   | FIX    | ENG    | SCI    | PREC   |  R4
+      | CALC   | 4      | 5      | 6      | *      |
+      | TERM   | SIGN   | UNSGN  |        |        |
+      +--------+--------+--------+--------+--------+
+      | f      | 1      | 2      | 3      | -      |
+      | f      | p      | n      | u      | m      |  R5
+      | f      | 1      | 2      | 3      | -      |
+      | f      | XOR    | AND    | NOT    | OR     |
+      +--------+--------+--------+--------+--------+
+      | C ON   | 0      | .      | FFCT   | +      |
+      | OFF    | k      | M      | G      | T      |  R6
+      | C ON   | 0      | .      | FCT    | +      |
+      | OFF    | /      | MOD    | /MOD   |        |
+      +--------+--------+--------+--------+--------+
+```
 
 # Feather Wings
 
