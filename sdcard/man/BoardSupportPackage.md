@@ -403,6 +403,7 @@ Debounced push buttons. 8 simple push buttons e.g. used for the _Pocket Power Pa
 	* BUTTON C,	D4
 	* BUTTON B,	D3 (Firefly D0)
 	* BUTTON A,	D2
+
 Activate in [app_conf.h](/Core/Inc/app_conf.h) with
 ```c
 #define BUTTON              1       // additional buttons
