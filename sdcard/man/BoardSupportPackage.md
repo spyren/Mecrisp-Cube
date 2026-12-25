@@ -560,10 +560,10 @@ The control protocol for NeoPixels is based on only one communication wire.
 For the Nucleo I use D8 for the Neopixel. It takes about 30 us to set one Neopixel, 
 during this time the interrupts are disabled. 
 
-<pre>
+```forth
 3 8 dmod           \ D8 output
 $ff0000 neopixel!   \ red LED 100 % brightness
-</pre>
+```
 
 ### NeoPixel Wing with 32 Pixels
 
