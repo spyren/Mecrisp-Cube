@@ -33,7 +33,11 @@ led3@        ( -- f )         get LED3 (red)
 switch1?     ( -- f )         get switch1, closed=TRUE
 switch2?     ( -- f )         get switch2, closed=TRUE
 switch3?     ( -- f )         get switch3, closed=TRUE
-
+button       ( -- c )         Receive one character (a, b, c, d, e, f, g, h) 
+button?      ( -- f )         Is there any key press
+                              a b h c
+                              d e f g
+                              
 dport!       ( n -- )         set the digital output port (D0=bit0 .. D15=bit15).
 dport@       ( -- n )         get the digital input/output port (D0=bit0 .. D15=bit15).
 
