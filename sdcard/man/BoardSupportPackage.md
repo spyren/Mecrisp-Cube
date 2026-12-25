@@ -381,7 +381,7 @@ For details see [A Guide to Debouncing](https://my.eng.utah.edu/~cs5780/debounci
 ## Switches
 
 Most development boards have at least a switch or a push button, 
-the Nucleo has 3 switches and Dongle has 1 switche.
+the Nucleo has 3 switches and Dongle has 1 switch.
 
 ```
 switch1? .
