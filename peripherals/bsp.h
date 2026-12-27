@@ -42,6 +42,7 @@ typedef enum {
 	SYSLED_BLE_CONNECTED 		= 1 << 5,
 	SYSLED_POWER_ON 		    = 1 << 6,
 	SYSLED_ERROR	      	    = 1 << 7,
+	SYSLED_STARTUP 		    	= 1 << 8
 } BSP_sysled_t;
 
 void BSP_init(void);

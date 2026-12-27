@@ -102,6 +102,11 @@
 #else
   #define POWER ""
 #endif
+#if MECRISP_SERIAL_FLASH == 1
+  #define SERIAL_FLASH "SERIAL_FLASH "
+#else
+  #define SERIAL_FLASH ""
+#endif
 #if MECRISP_SD_DRIVE == 1
   #define SD_DRIVE "SD_DRIVE "
 #else
@@ -112,6 +117,12 @@
 #else
   #define DCC ""
 #endif
+#if MECRISP_NEOPIXEL == 1
+  #define NEOPIXEL "NEOPIXEL "
+#else
+  #define NEOPIXEL ""
+#endif
+
 
 // Private function prototypes
 // ***************************
@@ -120,7 +131,7 @@ static void update_sysled(void);
 // Global Variables
 // ****************
 const char BSP_Version[] = "  * Firmware Package STM32Cube FW_WB V1.24.0, BLE Stack 5.4 (C) 2025 STMicroelectronics \n";
-const char BSP_Modules[] = "  * BSP drivers: " OLED MIP LCDISPLAY PLEX EPD QUAD FPU_IP BUTTON POWER SD_DRIVE DCC "\n";
+const char BSP_Modules[] = "  * BSP drivers: " OLED MIP LCDISPLAY PLEX EPD QUAD FPU_IP BUTTON POWER SERIAL_FLASH SD_DRIVE DCC NEOPIXEL"\n";
 
 extern TIM_HandleTypeDef htim2;
 
@@ -1557,6 +1568,9 @@ void BSP_setNeoPixels(uint32_t *buffer, uint32_t len) {
  *		SYSLED_CHARGING 			= 1 << 3, dimmed red
  *		SYSLED_FULLY_CHARGED 		= 1 << 4, dimmed green
  *		SYSLED_BLE_CONNECTED 		= 1 << 5, dimmed blue
+ *		SYSLED_POWER_ON 		    = 1 << 6,
+ *		SYSLED_ERROR	      	    = 1 << 7,
+ *		SYSLED_STARTUP              = 1 << 8,
  *	@param[in]
  *      status
  *  @return
@@ -1607,6 +1621,9 @@ static void update_sysled(void) {
 		} else if (sys_led_status & SYSLED_POWER_ON) {
 			// white
 			rgb = 0x404040;
+		} else if (sys_led_status & SYSLED_STARTUP) {
+			// green 
+			rgb = 0x002000;
 		} else if (sys_led_status & SYSLED_ERROR) {
 			// red
 			rgb = 0x400000;

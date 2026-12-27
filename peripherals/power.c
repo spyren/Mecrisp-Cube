@@ -3,6 +3,8 @@
  *      Power management e.g. low power, shutdown, charging and the like.
  *
  *		Needs BUTTON_A or calculator keyboard matrix.
+ *	@todo
+ *		wake up the cpu2
  *  @file
  *      power.c
  *  @author

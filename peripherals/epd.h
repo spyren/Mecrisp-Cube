@@ -60,7 +60,7 @@
 #define EPD_RST_Pin			D13_Pin			// EPD Reset (optional)
 #define EPD_RST_GPIO_Port	D13_GPIO_Port
 #else
-// UNO or MKR
+// NUCLEO or DISCOVERY
 #define EPD_ECS_Pin			D0_Pin			// EPD Chip Select
 #define EPD_ECS_GPIO_Port	D0_GPIO_Port
 #define EPD_DC_Pin			D1_Pin			// EPD Command/Control
