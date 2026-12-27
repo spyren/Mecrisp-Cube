@@ -36,10 +36,18 @@ print_greet:
 		@ ( --  ) print greeting
 @ -----------------------------------------------------------------------------
 	push	{lr}
-@	pushdatos
-@	ldr		tos, =ForthCalculator	// print 4TH Calculator
-@	bl		fs_strlen
-@	bl		stype
+#if MECRISP_4TH_CALCULATOR == 1
+	pushdatos
+	ldr		tos, =ForthCalculatorMsg	// print 4TH Calculator
+	bl		fs_strlen
+	bl		stype
+#endif
+#if MECRISP_POCKET_POWER_PACK == 1
+	pushdatos
+	ldr		tos, =PocketPowerPackMsg	// print pocket power pack
+	bl		fs_strlen
+	bl		stype
+#endif
 	pushdatos
 	ldr		tos, =MecrispCubeVersion	// print Mecrisp-Cube version
 	bl		fs_strlen
@@ -1148,3 +1156,29 @@ store_dccaccessory:
 
 #endif // DCC
 
+
+@ -----------------------------------------------------------------------------
+	Wortbirne Flag_visible, "PocketPowerPack"
+PocketPowerPack:
+	@ ( -- flag ) t PPP application
+@ -----------------------------------------------------------------------------
+	push	{lr}
+#if MECRISP_POCKET_POWER_PACK
+	pushdaconst -1
+#else
+	pushdaconst 0
+#endif
+	pop		{pc}
+
+@ -----------------------------------------------------------------------------
+	Wortbirne Flag_visible, "4thCalculator"
+forthCalculator:
+	@ ( -- flag ) t 4th calculator application
+@ -----------------------------------------------------------------------------
+	push	{lr}
+#if MECRISP_4TH_CALCULATOR
+	pushdaconst -1
+#else
+	pushdaconst 0
+#endif
+	pop		{pc}

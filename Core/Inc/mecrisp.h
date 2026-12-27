@@ -59,6 +59,8 @@
 #define MECRISP_SD_DRIVE            0      	// SD drive
 #define MECRISP_DCC                 1       // Digital Command Control (model railroad)
 
+#define MECRISP_4TH_CALCULATOR      0
+#define MECRISP_POCKET_POWER_PACK   1
 
 // Board Type
 // **********
@@ -96,6 +98,7 @@
 #define MECRISP_RC_LOCAL            0
 #define MECRISP_RC_LOCAL_FILE       "0:/etc/rc.local"
 
-#define MECRISP_FORTH_CALCULATOR    "4TH Calculator\n--------------\n"
+#define MECRISP_4TH_MSG             "4TH Calculator\n--------------\n"
+#define MECRISP_PPP_MSG             "Pocket Power Pack\n-----------------\n"
 
 #endif /* MECRISP_H */

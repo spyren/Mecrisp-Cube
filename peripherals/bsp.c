@@ -54,61 +54,61 @@
 #include "stm32_lpm.h"
 
 #if MECRISP_OLED == 1
-  #define OLED "OLED, "
+  #define OLED "OLED "
 #else
   #define OLED ""
 #endif
 #if MECRISP_MIP == 1
-  #define MIP "MIP, "
+  #define MIP "MIP "
 #else
   #define MIP ""
 #endif
 #if MECRISP_LCDISPLAY == 1
-  #define LCDISPLAY "LCDISPLAY, "
+  #define LCDISPLAY "LCDISPLAY "
 #else
   #define LCDISPLAY ""
 #endif
 #if MECRISP_PLEX == 1
-  #define PLEX "PLEX, "
+  #define PLEX "PLEX "
 #else
   #define PLEX ""
 #endif
 #if MECRISP_EPD == 1
-  #define EPD "EPD, "
+  #define EPD "EPD "
 #else
   #define EPD ""
 #endif
 #if MECRISP_QUAD == 1
-  #define QUAD "OLED, "
+  #define QUAD "OLED "
 #else
   #define QUAD ""
 #endif
 #if MECRISP_FPU_IP == 1
-  #define FPU_IP "FPU, "
+  #define FPU_IP "FPU "
 #else
   #define FPU_IP ""
 #endif
 #if MECRISP_BUTTON == 1
   #if MECRISP_BUTTON_MATRIX == 1
-    #define BUTTON "BUTTON_MATRIX, "
+    #define BUTTON "BUTTON_MATRIX "
   #else
-    #define BUTTON "BUTTON_SIMPLE, "
+    #define BUTTON "BUTTON_SIMPLE "
   #endif
 #else
   #define BUTTON ""
 #endif
 #if MECRISP_POWER == 1
-  #define POWER "POWER, "
+  #define POWER "POWER "
 #else
   #define POWER ""
 #endif
 #if MECRISP_SD_DRIVE == 1
-  #define SD_DRIVE "SD_DRIVE, "
+  #define SD_DRIVE "SD_DRIVE "
 #else
   #define SD_DRIVE ""
 #endif
 #if MECRISP_DCC == 1
-  #define DCC "DCC, "
+  #define DCC "DCC "
 #else
   #define DCC ""
 #endif
@@ -124,7 +124,7 @@ const char BSP_Modules[] = "  * BSP drivers: " OLED MIP LCDISPLAY PLEX EPD QUAD 
 
 extern TIM_HandleTypeDef htim2;
 
-// Hardware resources
+// Hardware resourcesMECRISP_PPP
 // ******************
 extern TIM_HandleTypeDef htim1;
 
@@ -638,7 +638,7 @@ int BSP_getDigitalPort(void) {
  *      state         0/1
  *  @return
  *      none
- *
+ *ForthCalculator
  */
 void BSP_setDigitalPin(int pin_number, int state) {
 	// only one thread is allowed to use the digital port
@@ -688,7 +688,7 @@ static const uint32_t AnalogPortPin_a[6] = {
  *
  *	@param[in]
  *      pin_number    0 to 5.
- *  @return
+ *  @returnForthCalculator
  *      12 bit ADC value *
  */
 int BSP_getAnalogPin(int pin_number) {

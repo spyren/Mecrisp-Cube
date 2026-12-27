@@ -152,9 +152,16 @@
 /* USER CODE BEGIN PV */
 const char MecrispCubeVersion[] = MECRISP_CUBE_VERSION;
 const char MecrispVersion[] = "  * ";
-const char rc_local[] = MECRISP_RC_LOCAL_FILE;
 
-const char ForthCalculator[] = MECRISP_FORTH_CALCULATOR;
+#if MECRISP_RC_LOCAL == 1
+const char rc_local[] = MECRISP_RC_LOCAL_FILE;
+#endif
+#if MECRISP_4TH_CALCULATOR == 1
+const char ForthCalculatorMsg[] = MECRISP_4TH_MSG;
+#endif
+#if MECRISP_POCKET_POWER_PACK == 1
+const char PocketPowerPackMsg[] = MECRISP_PPP_MSG;
+#endif
 
 /* USER CODE END PV */
 
