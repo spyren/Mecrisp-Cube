@@ -404,16 +404,12 @@ Debounced push buttons. 8 simple push buttons e.g. used for the _Pocket Power Pa
 	* BUTTON B,	D3 (Firefly D0)
 	* BUTTON A,	D2
 
-Activate in [app_conf.h](/Core/Inc/app_conf.h) with
+Activate in [mecrisp.h](/Core/Inc/mecrisp.h) with
 ```c
-#define BUTTON              1       // additional buttons
-#define BUTTON_MATRIX       0       // Button matrix e.g. for calculator
+#define MECRISP_BUTTON              1       // additional buttons
+#define MECRISP_BUTTON_MATRIX       0       // Button matrix e.g. for calculator
 ```
-and [mecrisp.s](/Forth/mecrisp.s)
-```asm
-.equ	BUTTON,				1
-.equ	BUTTON_MATRIX,		0
-```
+
 ### Matrix Buttons
 Columns are input ports with pull up resistors and interrupts.
 Rows are open drain output ports. 
@@ -457,15 +453,10 @@ Rows are open drain output ports.
       | OFF    | /      | MOD    | /MOD   |        |
       +--------+--------+--------+--------+--------+
 ```
-Activate in [app_conf.h](/Core/Inc/app_conf.h) with
+Activate in [mecrisp.h](/Core/Inc/mecrisp.h) with
 ```c
-#define BUTTON              1       // additional buttons
-#define BUTTON_MATRIX       1       // Button matrix e.g. for calculator
-```
-and [mecrisp.s](/Forth/mecrisp.s)
-```asm
-.equ	BUTTON,				1
-.equ	BUTTON_MATRIX,		1
+#define MECRISP_BUTTON              1       // additional buttons
+#define MECRISP_BUTTON_MATRIX       1       // Button matrix e.g. for calculator
 ```
 
 # Feather Wings
