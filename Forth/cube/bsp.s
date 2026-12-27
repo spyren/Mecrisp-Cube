@@ -69,6 +69,10 @@ print_greet:
 	ldr		tos, =TINY_Version	// print TinyUSB system version
 	bl		fs_strlen
 	bl		stype
+	pushdatos
+	ldr		tos, =BSP_Modules	// print activated modules
+	bl		fs_strlen
+	bl		stype
 	pop		{pc}
 
 

@@ -82,9 +82,9 @@
 // ****************
 
 #ifdef DEBUG
-#define MECRISP_CUBE_TAG            "1.7.0 deb"
+#define MECRISP_CUBE_TAG            "1.7.1 deb"
 #else
-#define MECRISP_CUBE_TAG            "1.7.0 rel"
+#define MECRISP_CUBE_TAG            "1.7.1 rel"
 #endif
 
 #define MECRISP_CUBE_VERSION        "Mecrisp-Cube " MECRISP_CUBE_TAG \

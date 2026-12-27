@@ -53,6 +53,65 @@
 #include "button.h"
 #include "stm32_lpm.h"
 
+#if MECRISP_OLED == 1
+  #define OLED "OLED, "
+#else
+  #define OLED ""
+#endif
+#if MECRISP_MIP == 1
+  #define MIP "MIP, "
+#else
+  #define MIP ""
+#endif
+#if MECRISP_LCDISPLAY == 1
+  #define LCDISPLAY "LCDISPLAY, "
+#else
+  #define LCDISPLAY ""
+#endif
+#if MECRISP_PLEX == 1
+  #define PLEX "PLEX, "
+#else
+  #define PLEX ""
+#endif
+#if MECRISP_EPD == 1
+  #define EPD "EPD, "
+#else
+  #define EPD ""
+#endif
+#if MECRISP_QUAD == 1
+  #define QUAD "OLED, "
+#else
+  #define QUAD ""
+#endif
+#if MECRISP_FPU_IP == 1
+  #define FPU_IP "FPU, "
+#else
+  #define FPU_IP ""
+#endif
+#if MECRISP_BUTTON == 1
+  #if MECRISP_BUTTON_MATRIX == 1
+    #define BUTTON "BUTTON_MATRIX, "
+  #else
+    #define BUTTON "BUTTON_SIMPLE, "
+  #endif
+#else
+  #define BUTTON ""
+#endif
+#if MECRISP_POWER == 1
+  #define POWER "POWER, "
+#else
+  #define POWER ""
+#endif
+#if MECRISP_SD_DRIVE == 1
+  #define SD_DRIVE "SD_DRIVE, "
+#else
+  #define SD_DRIVE ""
+#endif
+#if MECRISP_DCC == 1
+  #define DCC "DCC, "
+#else
+  #define DCC ""
+#endif
 
 // Private function prototypes
 // ***************************
@@ -61,6 +120,8 @@ static void update_sysled(void);
 // Global Variables
 // ****************
 const char BSP_Version[] = "  * Firmware Package STM32Cube FW_WB V1.24.0, BLE Stack 5.4 (C) 2025 STMicroelectronics \n";
+const char BSP_Modules[] = "  * BSP drivers: " OLED MIP LCDISPLAY PLEX EPD QUAD FPU_IP BUTTON POWER SD_DRIVE DCC "\n";
+
 extern TIM_HandleTypeDef htim2;
 
 // Hardware resources
