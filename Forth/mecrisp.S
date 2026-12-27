@@ -6,7 +6,7 @@
  *      This file is derived from Mecrisp-Stellaris forth-core.s
  *      All the assembler files from common directory are included here.
  *  @file
- *      mecrisp.s
+ *      mecrisp.S
  *  @author
  *      Peter Schmid, peter@spyr.ch
  *  @date
@@ -47,6 +47,8 @@
 @    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 @
 
+#include "mecrisp.h"
+
 .syntax unified
 .cpu cortex-m4
 //.thumb
@@ -61,34 +63,11 @@
 .equ	flash8bytesblockwrite, 1
 @.equ	charkommaavailable, 1  Not available.
 
-// console redirection
-.equ	UART_TERMINAL, 		1
-.equ	CDC_TERMINAL, 		2
-.equ	CRS_TERMINAL,		3
-.equ	CDC_NULL_TERMINAL,	4	// cdc-key and null-emit
-
-//.equ	DEFAULT_TERMINAL, CDC_NULL_TERMINAL
-.equ	DEFAULT_TERMINAL, CDC_TERMINAL
-
-.equ	TERMINAL_AUTO,		1
-
-.equ	OLED,				1
-.equ	MIP,				0
-.equ	PLEX,				1
-.equ	EPD,				0
-.equ	FPU,				1
-.equ	QUAD,				1
-.equ	BUTTON,				1
-.equ	BUTTON_MATRIX,		0
-.equ	POWER,				1
-.equ	SD_DRIVE,			0
-.equ	DCC,				1
-
 @ -----------------------------------------------------------------------------
 @ Start with some essential macro definitions
 @ -----------------------------------------------------------------------------
 
-.include "datastackandmacros.s"
+#include "datastackandmacros.s"
 
 @ -----------------------------------------------------------------------------
 @ Speicherkarte für Flash und RAM
@@ -157,9 +136,9 @@ RAM_SHARED (xrw)           : ORIGIN = 0x20030000, LENGTH = 10K
 	ramallot	DriveNumber, 4
 
 // FPU variable only if needed
-.if FPU == 1
+#if MECRISP_FPU_IP == 1
 	ramallot    Fprecision, 4
-.endif // FPU == 1
+#endif // MECRISP_FPU_IP == 1
 
 .global		Dictionarypointer
 .type 		Dictionarypointer, %object
@@ -180,10 +159,10 @@ RAM_SHARED (xrw)           : ORIGIN = 0x20030000, LENGTH = 10K
 .type 		DriveNumber, %object
 
 // FPU variable only if needed
-.if FPU == 1
+#if MECRISP_FPU_IP == 1
 .global		Fprecision
 .type 		Fprecision, %object
-.endif // FPU == 1
+#endif // MECRISP_FPU_IP == 1
 
 .ifdef registerallocator
 
@@ -316,124 +295,124 @@ CoreDictionaryAnfang: @ Dictionary-Einsprungpunkt setzen
 @ -----------------------------------------------------------------------------
 
 .ifdef registerallocator
-.include "ra/ra-infrastructure.s"
-.include "ra/ra-tools.s"
+#include "ra/ra-infrastructure.s"
+#include "ra/ra-tools.s"
 .ltorg
 
-.include "ra/double.s"
-.include "ra/stackjugglers.s"
-.include "ra/logic.s"
-.include "ra/ra-logic.s"
-.include "ra/comparisions.s"
+#include "ra/double.s"
+#include "ra/stackjugglers.s"
+#include "ra/logic.s"
+#include "ra/ra-logic.s"
+#include "ra/comparisions.s"
 .ltorg
-.include "ra/memory.s"
-.include "stm-flash.s"
+#include "ra/memory.s"
+#include "stm-flash.s"
 .ltorg
 
 .ifdef emulated16bitflashwrites
-.include "flash4bytesblockwrite.s"
+#include "flash4bytesblockwrite.s"
 .ltorg
 .endif
 
 .ifdef flash8bytesblockwrite
-.include "flash8bytesblockwrite.s"
+#include "flash8bytesblockwrite.s"
 .ltorg
 .endif
 
 .ifdef flash16bytesblockwrite
-.include "flash16bytesblockwrite.s"
+#include "flash16bytesblockwrite.s"
 .ltorg
 .endif
 
-.include "ra/calculations.s"
-.include "terminal.s"
-.include "query.s"
+#include "ra/calculations.s"
+#include "terminal.s"
+#include "query.s"
 .ltorg
-.include "strings.s"
-.include "deepinsight.s"
+#include "strings.s"
+#include "deepinsight.s"
 .ltorg
-.include "compiler.s"
-.include "compiler-flash.s"
+#include "compiler.s"
+#include "compiler-flash.s"
 .ltorg
-.include "ra/controlstructures.s"
+#include "ra/controlstructures.s"
 .ltorg
-.include "ra/doloop.s"
-.include "ra/case.s"
-.include "token.s"
+#include "ra/doloop.s"
+#include "ra/case.s"
+#include "token.s"
 .ltorg
-.include "numberstrings.s"
-.ltorg
-
-.include "ra/ra-kompilator.s"
-.include "ra/ra-inline.s"
-.include "ra/interpreter.s"
-.ltorg
-.include "rtos.s"
-.include "bsp.s"
-.include "wings.s"
-.include "fs.s"
-.include "conditional.s"
+#include "numberstrings.s"
 .ltorg
 
-.include "interrupts-common.s"
-.include "interrupts.s" @ You have to change interrupt handlers for Porting !
+#include "ra/ra-kompilator.s"
+#include "ra/ra-inline.s"
+#include "ra/interpreter.s"
+.ltorg
+#include "rtos.s"
+#include "bsp.s"
+#include "wings.s"
+#include "fs.s"
+#include "conditional.s"
+.ltorg
 
-.include "fpu.s"
+#include "interrupts-common.s"
+#include "interrupts.s" // You have to change interrupt handlers for Porting !
+
+#include "fpu.s"
 .else  // registerallocator
 
-.include "double.s"
-.include "stackjugglers.s"
-.include "logic.s"
-.include "comparisions.s"
+#include "double.s"
+#include "stackjugglers.s"
+#include "logic.s"
+#include "comparisions.s"
 .ltorg
-.include "memory.s"
-.include "stm-flash.s"
+#include "memory.s"
+#include "stm-flash.s"
 .ltorg
 
 .ifdef emulated16bitflashwrites
-	.include "flash4bytesblockwrite.s"
+	#include "flash4bytesblockwrite.s"
 	.ltorg
 .endif
 
 .ifdef flash8bytesblockwrite
-	.include "flash8bytesblockwrite.s"
+	#include "flash8bytesblockwrite.s"
 	.ltorg
 .endif
 
 .ifdef flash16bytesblockwrite
-	.include "flash16bytesblockwrite.s"
+	#include "flash16bytesblockwrite.s"
 	.ltorg
 .endif
 
-.include "calculations.s"
-.include "terminal.s"
-.include "query.s"
+#include "calculations.s"
+#include "terminal.s"
+#include "query.s"
 .ltorg
-.include "strings.s"
-.include "deepinsight.s"
+#include "strings.s"
+#include "deepinsight.s"
 .ltorg
-.include "compiler.s"
-.include "compiler-flash.s"
-.include "controlstructures.s"
+#include "compiler.s"
+#include "compiler-flash.s"
+#include "controlstructures.s"
 .ltorg
-.include "doloop.s"
-.include "case.s"
-.include "token.s"
+#include "doloop.s"
+#include "case.s"
+#include "token.s"
 .ltorg
-.include "numberstrings.s"
+#include "numberstrings.s"
 .ltorg
-.include "interpreter.s"
+#include "interpreter.s"
 .ltorg
-.include "rtos.s"
-.include "bsp.s"
-.include "fs.s"
-.include "conditional.s"
+#include "rtos.s"
+#include "bsp.s"
+#include "fs.s"
+#include "conditional.s"
 .ltorg
 
-.include "interrupts-common.s"
-.include "interrupts.s" @ You have to change interrupt handlers for Porting !
+#include "interrupts-common.s"
+#include "interrupts.s" // You have to change interrupt handlers for Porting !
 
-.include "fpu.s"
+#include "fpu.s"
 .endif // registerallocator
 
 @ -----------------------------------------------------------------------------
@@ -458,12 +437,12 @@ Forth:
 //	str		sp, [r0]
 
 // FPU variable only if needed
-.if FPU == 1
+#if MECRISP_FPU_IP == 1
 // default precision for f., fe., fs., fm.
 	ldr		r0, =Fprecision
 	ldr		r1, =2
 	str		r1, [r0]
-.endif // EPD == 1
+#endif
 
 // set the local storage pointer to the user variables
 	ldr		r0, =0	// current task xTaskToQuery = 0
@@ -481,6 +460,17 @@ Forth:
 
 // store data stack bottom address to user variable S0
 	ldr		r0, =datenstackanfang
+	str		r0, [r2, #user_hook_qkey]
+#if MECRISP_DEFAULT_TERMINAL == MECRISP_CRS_TERMINAL
+	ldr		r0,	=crs_emit
+	str		r0, [r2, #user_hook_emit]
+	ldr		r0,	=crs_key
+	str		r0, [r2, #user_hook_key]
+	ldr		r0,	=crs_qemit
+	str		r0, [r2, #user_hook_qemit]
+	ldr		r0,	=crs_qkey
+	str		r0, [r2, #user_hook_qkey]
+#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CDC_NULL_TERMINAL
 	str		r0, [r2, #user_S0]
 
 // set user variables attr and argument to 0
@@ -494,7 +484,7 @@ Forth:
 	str		r0, [r2, #user_stderr]
 
 // set default hooks for terminal
-.if	DEFAULT_TERMINAL == UART_TERMINAL
+#elif	MECRISP_DEFAULT_TERMINAL == MECRISP_UART_TERMINAL
 	ldr		r0,	=serial_emit
 	str		r0, [r2, #user_hook_emit]
 	ldr		r0,	=serial_key
@@ -503,8 +493,7 @@ Forth:
 	str		r0, [r2, #user_hook_qemit]
 	ldr		r0,	=serial_qkey
 	str		r0, [r2, #user_hook_qkey]
-.else
-.if DEFAULT_TERMINAL == CDC_TERMINAL
+#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CDC_TERMINAL
 	ldr		r0,	=cdc_emit
 	str		r0, [r2, #user_hook_emit]
 	ldr		r0,	=cdc_key
@@ -513,8 +502,7 @@ Forth:
 	str		r0, [r2, #user_hook_qemit]
 	ldr		r0,	=cdc_qkey
 	str		r0, [r2, #user_hook_qkey]
-.else
-.if	DEFAULT_TERMINAL == CRS_TERMINAL
+#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CRS_TERMINAL
 	ldr		r0,	=crs_emit
 	str		r0, [r2, #user_hook_emit]
 	ldr		r0,	=crs_key
@@ -523,8 +511,7 @@ Forth:
 	str		r0, [r2, #user_hook_qemit]
 	ldr		r0,	=crs_qkey
 	str		r0, [r2, #user_hook_qkey]
-.else
-.if	DEFAULT_TERMINAL == CDC_NULL_TERMINAL
+#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CDC_NULL_TERMINAL
 	ldr		r0,	=null_emit
 	str		r0, [r2, #user_hook_emit]
 	ldr		r0,	=cdc_key
@@ -533,13 +520,20 @@ Forth:
 	str		r0, [r2, #user_hook_qemit]
 	ldr		r0,	=cdc_qkey
 	str		r0, [r2, #user_hook_qkey]
-.endif
-.endif
-.endif
-.endif
+#else
+	// CDC is default
+	ldr		r0,	=cdc_emit
+	str		r0, [r2, #user_hook_emit]
+	ldr		r0,	=cdc_key
+	str		r0, [r2, #user_hook_key]
+	ldr		r0,	=cdc_qemit
+	str		r0, [r2, #user_hook_qemit]
+	ldr		r0,	=cdc_qkey
+	str		r0, [r2, #user_hook_qkey]
+#endif
 
 	@ Catch the pointers for Flash dictionary
-.include "catchflashpointers.s"
+#include "catchflashpointers.s"
 
 	ldr		r1, =DriveNumber	// set invalid drive number
 	ldr		r0, =2
@@ -549,12 +543,14 @@ Forth:
 	bl		BSP_getSwitch1		// button1 pressed on reset -> no include
 	cmp		r0, #0
 	bne		3f
+#if MECRISP_RC_LOCAL == 1
     // include 0:/etc/rc.local
-//    pushdatos
-//   	ldr		tos, =rc_local
-//    bl		fs_strlen
-//    bl		included
+    pushdatos
+   	ldr		tos, =rc_local
+    bl		fs_strlen
+    bl		included
+#endif
 3:
 	@ Ready to fly !
-.include "boot.s"
+#include "boot.s"
 

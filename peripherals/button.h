@@ -49,8 +49,8 @@ int BUTTON_Ready(void);
 int BUTTON_putkey(const char c);
 void BUTTON_OnOff(void);
 
-#if BUTTON == 1
-#if BUTTON_MATRIX == 1
+#if MECRISP_BUTTON == 1
+#if MECRISP_BUTTON_MATRIX == 1
 extern osSemaphoreId_t BUTTON_SemaphoreID;
 
 #define COL0_Pin 		A0_Pin
@@ -98,7 +98,7 @@ extern osSemaphoreId_t BUTTON_SemaphoreID;
 #define BUTTON_G_GPIO_Port		D8_GPIO_Port
 #define BUTTON_F_Pin			D7_Pin
 #define BUTTON_F_GPIO_Port		D7_GPIO_Port
-#if BOARD_TYPE == BOARD_TYPE_FIREFLY
+#if MECRISP_BOARD_TYPE == MECRISP_BOARD_TYPE_FIREFLY
 #define BUTTON_E_Pin			D6_Pin
 #define BUTTON_E_GPIO_Port		D6_GPIO_Port
 #else
@@ -109,7 +109,7 @@ extern osSemaphoreId_t BUTTON_SemaphoreID;
 #define BUTTON_D_GPIO_Port		D5_GPIO_Port
 #define BUTTON_C_Pin			D4_Pin
 #define BUTTON_C_GPIO_Port		D4_GPIO_Port
-#if BOARD_TYPE == BOARD_TYPE_FIREFLY
+#if MECRISP_BOARD_TYPE == MECRISP_BOARD_TYPE_FIREFLY
 #define BUTTON_B_Pin			D3_Pin
 #define BUTTON_B_GPIO_Port		D3_GPIO_Port
 #else

@@ -94,9 +94,9 @@
 #include "tiny.h"
 
 
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
 
-#if BUTTON_MATRIX == 1
+#if MECRISP_BUTTON_MATRIX == 1
 
 
 
@@ -946,7 +946,7 @@ int BUTTON_putkey(const char c) {
  */
 void BUTTON_OnOff(void) {
 
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 	QUAD_shutdown(0);
 #endif
 
@@ -964,7 +964,7 @@ void BUTTON_OnOff(void) {
 	}
 	osDelay(10);
 
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 	QUAD_shutdown(1);
 #endif
 

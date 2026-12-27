@@ -374,8 +374,8 @@ int BSP_getSwitch1(void) {
 	// only one thread is allowed to use the digital port
 	osMutexAcquire(DigitalPort_MutexID, osWaitForever);
 
-#if BUTTON == 1
-#if BUTTON_MATRIX == 0
+#if MECRISP_BUTTON == 1
+#if MECRISP_BUTTON_MATRIX == 0
 	if (HAL_GPIO_ReadPin(BUTTON_A_GPIO_Port, BUTTON_A_Pin) == GPIO_PIN_RESET) {
 		return_value = -1;
 	} else {
@@ -418,8 +418,8 @@ int BSP_getSwitch2(void) {
 	// only one thread is allowed to use the digital port
 	osMutexAcquire(DigitalPort_MutexID, osWaitForever);
 
-#if BUTTON == 1
-#if BUTTON_MATRIX == 0
+#if MECRISP_BUTTON == 1
+#if MECRISP_BUTTON_MATRIX == 0
 	if (HAL_GPIO_ReadPin(BUTTON_B_GPIO_Port, BUTTON_B_Pin) == GPIO_PIN_RESET) {
 		return_value = -1;
 	} else {
@@ -458,8 +458,8 @@ int BSP_getSwitch3(void) {
 	// only one thread is allowed to use the digital port
 	osMutexAcquire(DigitalPort_MutexID, osWaitForever);
 
-#if BUTTON == 1
-#if BUTTON_MATRIX == 0
+#if MECRISP_BUTTON == 1
+#if MECRISP_BUTTON_MATRIX == 0
 	if (HAL_GPIO_ReadPin(BUTTON_C_GPIO_Port, BUTTON_C_Pin) == GPIO_PIN_RESET) {
 		return_value = -1;
 	} else {
@@ -1372,7 +1372,7 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim) {
   */
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 	switch (GPIO_Pin) {
-#if BUTTON_MATRIX == 1
+#if MECRISP_BUTTON_MATRIX == 1
 	case GPIO_PIN_0:  // column 0 button
 		osSemaphoreRelease(BUTTON_SemaphoreID);
 		break;

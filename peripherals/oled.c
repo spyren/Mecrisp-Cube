@@ -65,7 +65,7 @@
 #include "font8x14.h"
 #include "font12x16.h"
 
-#if OLED == 1
+#if MECRISP_OLED == 1
 #include "mecrisp-cube-logo.h"
 
 // Macros
@@ -279,7 +279,7 @@ void OLED_init(void) {
 #if	OLED_Y_RESOLUTION >= 64
 	OLED_setFont(OLED_FONT6X8);
 	OLED_setPos(0, 5);
-	OLED_puts(BOARD " v"  MECRISP_CUBE_TAG "\r\n");
+	OLED_puts(MECRISP_BOARD " v"  MECRISP_CUBE_TAG "\r\n");
 	OLED_puts("Forth for the STM32WB\r\n");
 	OLED_puts("(c)2026 peter@spyr.ch");
 #endif

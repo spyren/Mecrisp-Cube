@@ -156,7 +156,7 @@
 / Drive/Volume Configurations
 /----------------------------------------------------------------------------*/
 
-#if SD_DRIVE == 0
+#if MECRISP_SD_DRIVE == 0
 #define _VOLUMES    1
 #else
 #define _VOLUMES    2

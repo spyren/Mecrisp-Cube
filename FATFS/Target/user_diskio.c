@@ -51,7 +51,7 @@ static volatile DSTATUS Stat = STA_NOINIT;
 /* USER CODE END DECL */
 
 /* Private function prototypes -----------------------------------------------*/
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 DSTATUS USER_SD_initialize (BYTE pdrv);
 DSTATUS USER_SD_status (BYTE pdrv);
 DRESULT USER_SD_read (BYTE pdrv, BYTE *buff, DWORD sector, UINT count);
@@ -73,7 +73,7 @@ DRESULT USER_FD_read (BYTE pdrv, BYTE *buff, DWORD sector, UINT count);
   DRESULT USER_FD_ioctl (BYTE pdrv, BYTE cmd, void *buff);
 #endif /* _USE_IOCTL == 1 */
 
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 Diskio_drvTypeDef  USER_SD_Driver =
 {
   USER_SD_initialize,
@@ -103,7 +103,7 @@ Diskio_drvTypeDef  USER_FD_Driver =
 
 /* Private functions ---------------------------------------------------------*/
 
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 /**
   * @brief  Initializes a SD Drive
   * @param  pdrv: Physical drive number (0..)

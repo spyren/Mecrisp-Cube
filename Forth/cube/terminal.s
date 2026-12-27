@@ -217,7 +217,7 @@ set_stopbits:
 
 
 // OLED words only if needed
-.if OLED == 1
+#if MECRISP_OLED == 1
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "oled-emit"
 oled_emit:
@@ -363,11 +363,11 @@ oledframe:
 	pop		{pc}
 
 
-.endif  // OLED == 1
+#endif  // OLED == 1
 
 
 // MIP words only if needed
-.if MIP == 1
+#if MECRISP_MIP == 1
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "mip-emit"
 mip_emit:
@@ -460,11 +460,11 @@ mipfont:
 	bl		MIP_setFont
 	pop		{pc}
 
-.endif // MIP == 1
+#endif // MIP == 1
 
 
 // EPD words only if needed
-.if EPD == 1
+#if MECRISP_EPD == 1
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "epd-emit"
 epd_emit:
@@ -581,11 +581,11 @@ epdfont:
 	movs	tos, r0		// column
 	pop		{pc}
 
-.endif // EPD == 1
+#endif // EPD == 1
 
 
 // BUTTON words only if needed
-.if BUTTON == 1
+#if MECRISP_BUTTON == 1
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "button"
 button:
@@ -610,7 +610,7 @@ button_q:
 	pop		{pc}
 
 
-.if BUTTON_MATRIX == 1
+#if MECRISP_BUTTON_MATRIX == 1
 // button matrix (keyboard)
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "OnOff"
@@ -622,8 +622,8 @@ onoff:
 	bl		BUTTON_OnOff
 	pop		{pc}
 
-.endif // BUTTON_MATRIX
-.endif // BUTTON == 1
+#endif // BUTTON_MATRIX
+#endif // BUTTON == 1
 
 
 // null device

@@ -28,7 +28,7 @@
  */
 
 // FPU words only if needed
-.if FPU == 1
+#if MECRISP_FPU_IP == 1
 
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_inline, "fflags@"
@@ -1087,5 +1087,5 @@ fpow:
 
 .ltorg @ Hier werden viele spezielle Hardwarestellenkonstanten gebraucht, schreibe sie gleich !
 
-.endif // FPU == 1
+#endif // MECRISP_FPU_IP == 1
 

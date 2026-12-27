@@ -123,10 +123,10 @@
 #include "fs.h"
 #include "clock.h"
 #include "myassert.h"
-#if POWER == 1
+#if MECRISP_POWER == 1
 #include "power.h"
 #endif
-#if DCC == 1
+#if MECRISP_DCC == 1
 #include "dcc.h"
 #endif
 
@@ -152,9 +152,9 @@
 /* USER CODE BEGIN PV */
 const char MecrispCubeVersion[] = MECRISP_CUBE_VERSION;
 const char MecrispVersion[] = "  * ";
-const char rc_local[] = RC_LOCAL;
+const char rc_local[] = MECRISP_RC_LOCAL_FILE;
 
-const char ForthCalculator[] = FORTH_CALCULATOR;
+const char ForthCalculator[] = MECRISP_FORTH_CALCULATOR;
 
 /* USER CODE END PV */
 
@@ -179,7 +179,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-#if POWER == 1
+#if MECRISP_POWER == 1
 	POWER_startup();
 #endif
   /* USER CODE END 1 */
@@ -227,7 +227,7 @@ int main(void)
     Error_Handler();
   }
   MX_TIM2_Init();
-#if DCC == 1
+#if MECRISP_DCC == 1
   MX_TIM16_Init();
 #endif
 //  MX_WWDG_Init();

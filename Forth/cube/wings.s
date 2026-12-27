@@ -185,8 +185,7 @@ bit_loop2:
 
 
 // PLEX words only if needed
-.if PLEX == 1
-
+#if MECRISP_PLEX == 1
 @ -----------------------------------------------------------------------------
         Wortbirne Flag_visible, "plex-emit"
 plex_emit:
@@ -402,5 +401,5 @@ get_plexdisplay:
 	movs	tos, r0		// frame
 	pop		{pc}
 
-.endif
+#endif // PLEX
 

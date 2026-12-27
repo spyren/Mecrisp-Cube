@@ -40,7 +40,7 @@
 #include "fd.h"
 #include "myassert.h"
 
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 // Defines
 // *******
 
@@ -353,7 +353,7 @@ static int get_block(int block_number, int buffer_index) {
 	int ret_value;
 	if (DriveNumber == 0) {
 		ret_value= FD_ReadBlocks(&BLOCK_Buffers[buffer_index].Data[0], block_number*2, 2);
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	} else if (DriveNumber == 1) {
 		ret_value= SD_ReadBlocks(&BLOCK_Buffers[buffer_index].Data[0], block_number*2, 2);
 #endif
@@ -403,7 +403,7 @@ static int save_buffer(int buffer_index) {
 	if (DriveNumber == 0) {
 		ret_value = FD_WriteBlocks(&BLOCK_Buffers[buffer_index].Data[0],
 				BLOCK_Buffers[buffer_index].BlockNumber*2, 2);
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	} else if (DriveNumber == 1) {
 		ret_value = SD_WriteBlocks(&BLOCK_Buffers[buffer_index].Data[0],
 				BLOCK_Buffers[buffer_index].BlockNumber*2, 2);

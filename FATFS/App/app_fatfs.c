@@ -52,7 +52,7 @@ typedef enum {
 /* Private variables ---------------------------------------------------------*/
 FATFS USERFatFs;    /* File system object for USER logical drive */
 FIL USERFile;       /* File  object for USER */
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 char USERPathSD[4];   /* USER logical drive path */
 #endif
 char USERPathFD[4];   /* USER logical drive path */
@@ -84,7 +84,7 @@ int32_t MX_FATFS_Init(void) {
 		return APP_ERROR;
 	}
 
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	// init SD drive (1:)
 	if (FATFS_LinkDriver(&USER_SD_Driver, USERPathSD) != 0) {
 		return APP_ERROR;

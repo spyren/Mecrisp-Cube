@@ -84,7 +84,7 @@ digit_base_r3:  @ Erwartet Base in r3  Base has to be in r3 if you enter here.
   mvns tos, tos @ True-Flag bereitlegen
   bx lr
 
-
+#if MECRISP_FPU_IP == 1
 @------------------------------------------------------------------------------
   Wortbirne Flag_visible, "number" @ Number-Input.
   @ ( String Length -- 0 )    Not recognized
@@ -93,7 +93,6 @@ digit_base_r3:  @ Erwartet Base in r3  Base has to be in r3 if you enter here.
 
 number: @ Tries to convert a string in one of the supported number formats.
 @------------------------------------------------------------------------------
-.if FPU == 1
 	push	{lr}
 	ddup				// save string and length
 	bl		org_number
@@ -122,7 +121,7 @@ number: @ Tries to convert a string in one of the supported number formats.
 	pop		{pc}
 
 org_number:
-.endif // FPU == 1
+#endif // MECRISP_FPU_IP == 1
 
 /*
     ; Sind noch Zeichen da ? Sonst fertig.

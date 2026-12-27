@@ -58,7 +58,7 @@
 #include "font8x14.h"
 #include "font12x16.h"
 
-#if MIP == 1
+#if MECRISP_MIP == 1
 
 // Macros
 // ******

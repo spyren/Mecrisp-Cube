@@ -48,7 +48,7 @@
 #include "font8x8.h"
 #include "oled.h"
 
-#if PLEX == 1
+#if MECRISP_PLEX == 1
 
 // Macros
 // ******

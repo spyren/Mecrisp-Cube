@@ -35,7 +35,7 @@ extern "C" {
 extern TIM_HandleTypeDef htim1;
 
 extern TIM_HandleTypeDef htim2;
-#if DCC == 1
+#if MECRISP_DCC == 1
 extern TIM_HandleTypeDef htim16;
 #endif
 
@@ -45,7 +45,7 @@ extern TIM_HandleTypeDef htim16;
 
 void MX_TIM1_Init(void);
 void MX_TIM2_Init(void);
-#if DCC == 1
+#if MECRISP_DCC == 1
 void MX_TIM16_Init(void);
 #endif
 

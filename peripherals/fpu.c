@@ -46,7 +46,7 @@
 #include "main.h"
 #include "fpu.h"
 
-#if FPU_IP == 1
+#if MECRISP_FPU_IP == 1
 
 
 // Private function prototypes

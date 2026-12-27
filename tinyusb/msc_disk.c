@@ -26,7 +26,7 @@
 #include "bsp/board_api.h"
 #include "tusb.h"
 #include "fd.h"
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 #include "sd.h"
 #endif
 
@@ -34,7 +34,7 @@
 
 // Invoked to determine max LUN
 uint8_t tud_msc_get_maxlun_cb(void) {
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
   return 2; // dual LUN
 #else
   return 1; // single LUN
@@ -52,7 +52,7 @@ void tud_msc_inquiry_cb(uint8_t lun, uint8_t vendor_id[8], uint8_t product_id[16
 	  memcpy(vendor_id  , vid0, strlen(vid0));
 	  memcpy(product_id , pid0, strlen(pid0));
 	  memcpy(product_rev, rev0, strlen(rev0));
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
   } else {
 	  const char vid1[] = "spyr.ch";
 	  const char pid1[] = "CUBE4TH SD";
@@ -80,7 +80,7 @@ void tud_msc_capacity_cb(uint8_t lun, uint32_t* block_count, uint16_t* block_siz
 		FD_getSize();
 		*block_count = FD_getBlocks()*2;
 		*block_size  = 512;
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	} else {
 		SD_getSize();
 		*block_count = SD_getBlocks()*2;
@@ -117,7 +117,7 @@ int32_t tud_msc_read10_cb(uint8_t lun, uint32_t lba, uint32_t offset, void* buff
 			return -1;
 		}
 		FD_ReadBlocks(buffer, lba, 1);
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	} else {
 		if ( lba >= (SD_getBlocks()*2) ) {
 			// out of flash disk
@@ -138,7 +138,7 @@ int32_t tud_msc_write10_cb(uint8_t lun, uint32_t lba, uint32_t offset, uint8_t* 
 			return -1;
 		}
 		FD_WriteBlocks(buffer, lba, 1);
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	} else {
 		if ( lba >= (SD_getBlocks()*2) ) {
 			// out of flash disk

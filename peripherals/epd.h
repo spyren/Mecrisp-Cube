@@ -50,7 +50,7 @@
 #define EPD_LANDSCAPE		0
 #define	EPD_PORTRAIT		1
 
-#if BOARD_TYPE == BOARD_TYPE_FEATHER
+#if MECRISP_BOARD_TYPE == MECRISP_BOARD_TYPE_FEATHER
 #define EPD_ECS_Pin			D9_Pin			// EPD Chip Select
 #define EPD_ECS_GPIO_Port	D9_GPIO_Port
 #define EPD_DC_Pin			D11_Pin			// EPD Command/Control

@@ -45,26 +45,26 @@
 #include "plex.h"
 #include "watchdog.h"
 #include "myassert.h"
-#if OLED == 1
+#if MECRISP_OLED == 1
 #include "oled.h"
 #endif
-#if MIP == 1
+#if MECRISP_MIP == 1
 #include "mip.h"
 #endif
-#if EPD == 1
+#if MECRISP_EPD == 1
 #include "epd.h"
 #endif
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 #include "quad.h"
 #endif
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
 #include "button.h"
 #endif
 #include "tiny.h"
-#if POWER == 1
+#if MECRISP_POWER == 1
 #include "power.h"
 #endif
-#if DCC == 1
+#if MECRISP_DCC == 1
 #include "dcc.h"
 #endif
 
@@ -116,7 +116,7 @@ void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
   */
 void MX_FREERTOS_Init(void) {
   /* USER CODE BEGIN Init */
-#if POWER == 1
+#if MECRISP_POWER == 1
 	POWER_init();
 #endif
 	WATCHDOG_init();
@@ -129,7 +129,7 @@ void MX_FREERTOS_Init(void) {
 	RTSPI_init();
 	VI_init();
 	TINY_init();
-#if DCC == 1
+#if MECRISP_DCC == 1
 	DCC_init();
 #endif
 
@@ -178,25 +178,25 @@ void MainThread(void *argument)
  //	BSP_setSysLED(SYSLED_POWER_ON); // dimmed white LED
 	BSP_setLED2(TRUE);
 	ASSERT_init();
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 	BLOCK_init();
 	SD_init();
 #endif
 	FD_init();
 	FS_init();
-#if OLED == 1
+#if MECRISP_OLED == 1
 	OLED_init();
 #endif
-#if MIP == 1
+#if MECRISP_MIP == 1
 	MIP_init();
 #endif
-#if PLEX == 1
+#if MECRISP_PLEX == 1
 	PLEX_init();
 #endif
-#if EPD == 1
+#if MECRISP_EPD == 1
 	EPD_init();
 #endif
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
 	BUTTON_init();
 #endif
 

@@ -25,7 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "myassert.h"
 #include "app_conf.h"
-#if DCC == 1
+#if MECRISP_DCC == 1
 #include "dcc.h"
 #endif
 /* USER CODE END Includes */
@@ -72,7 +72,7 @@ extern DMA_HandleTypeDef hdma_spi1_tx;
 extern SPI_HandleTypeDef hspi1;
 extern TIM_HandleTypeDef htim1;
 extern TIM_HandleTypeDef htim2;
-#if DCC == 1
+#if MECRISP_DCC == 1
 extern TIM_HandleTypeDef htim16;
 #endif
 extern TIM_HandleTypeDef htim17;
@@ -248,7 +248,7 @@ void FLASH_IRQHandler(void)
   /* USER CODE END FLASH_IRQn 1 */
 }
 
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
 /**
   * @brief This function handles EXTI line0 interrupt.
   */
@@ -304,7 +304,7 @@ void EXTI9_5_IRQHandler(void)
   /* USER CODE BEGIN EXTI9_5_IRQn 0 */
 
   /* USER CODE END EXTI9_5_IRQn 0 */
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_5);
 #else
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_6);
@@ -384,7 +384,7 @@ void ADC1_IRQHandler(void)
   /* USER CODE END ADC1_IRQn 1 */
 }
 
-#if DCC == 1
+#if MECRISP_DCC == 1
 /**
   * @brief This function handles TIM1 update interrupt and TIM16 global interrupt.
   */

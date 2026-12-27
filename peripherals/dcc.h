@@ -23,7 +23,7 @@
 #define DCC_COMMAND_F13_F20			0xD7
 #define DCC_COMMAND_F21_F28			0xDF
 
-#if DCC == 1
+#if MECRISP_DCC == 1
 
 typedef struct DCC_LocoSlot_t {
 	uint8_t 	state;

@@ -75,7 +75,7 @@
 #include "font8x14.h"
 #include "font12x16.h"
 
-#if EPD == 1
+#if MECRISP_EPD == 1
 
 // Macros
 // ******

@@ -42,7 +42,7 @@
 #include "quad.h"
 #include "iic.h"
 
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 
 // Macros
 // ******

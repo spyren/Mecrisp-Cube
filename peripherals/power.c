@@ -40,14 +40,14 @@
 #include "clock.h"
 #include "power.h"
 #include "button.h"
-#if OLED == 1
+#if MECRISP_OLED == 1
 #include "oled.h"
 #endif
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 #include "quad.h"
 #endif
 
-#if POWER == 1
+#if MECRISP_POWER == 1
 
 // Private function prototypes
 // ***************************
@@ -96,9 +96,9 @@ void POWER_startup(void) {
 		    LL_C2_PWR_SetPowerMode(LL_PWR_MODE_SHUTDOWN);
 //			LL_C2_PWR_SetPowerMode(LL_PWR_MODE_STANDBY);
 
-#if BUTTON == 1
+#if MECRISP_BUTTON == 1
 		    GPIO_InitTypeDef GPIO_InitStruct = {0};
-#if BUTTON_MATRIX == 1
+#if MECRISP_BUTTON_MATRIX == 1
 		    // wakeup in debug mode
 		    // should also work on STOP2/Shutdown mode
 		    __disable_irq();
@@ -219,10 +219,10 @@ void POWER_halt(void) {
 		// RTC is up and running and low power shutdown is activated
 
 		// switch off peripherals
-#if OLED == 1
+#if MECRISP_OLED == 1
 		OLED_off();
 #endif
-#if QUAD == 1
+#if MECRISP_QUAD == 1
 		QUAD_shutdown(0);
 #endif
 

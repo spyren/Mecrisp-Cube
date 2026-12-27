@@ -43,7 +43,7 @@
 #include "sd.h"
 #include "bsp.h"
 
-#if SD_DRIVE == 1
+#if MECRISP_SD_DRIVE == 1
 // Defines
 // *******
 #define SD_DUMMY_BYTE			0xFF

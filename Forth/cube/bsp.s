@@ -904,7 +904,7 @@ clear_sysled:
 
 
 // POWER words only if needed
-.if POWER == 1
+#if MECRISP_POWER == 1
 
 @ -----------------------------------------------------------------------------
 	Wortbirne Flag_visible, "shutdown"
@@ -943,10 +943,10 @@ set_halt:
 	bl		POWER_setSwitch
 	pop		{pc}
 
-.endif // POWER
+#endif // POWER
 
 // DCC words only if needed
-.if DCC == 1
+#if MECRISP_DCC == 1
 
 @ -----------------------------------------------------------------------------
 	Wortbirne Flag_visible, "DCCstart"
@@ -1142,5 +1142,5 @@ store_dccaccessory:
 	pop		{pc}
 
 
-.endif // DCC
+#endif // DCC
 

@@ -149,53 +149,8 @@
 #define CFG_USE_SMPS    0
 
 /* USER CODE BEGIN Generic_Parameters */
-/******************************************************************************
- * Display and other modules
- ******************************************************************************/
-#define OLED              	1       // OLED display
-#define MIP                 0   	// MIP display
-#define LCDISPLAY           0       // LCD display
-#define PLEX                1   	// PLEX display
-#define EPD                 0       // EPD display
-#define QUAD                0       // QUAD display
-#define FPU_IP              1       // Floating Point Unit
-#define BUTTON              1       // additional buttons
-#define BUTTON_MATRIX       0       // Button matrix e.g. for calculator
-#define POWER               1       // lower power support
-#define SD_DRIVE            0      	// SD drive
-#define DCC                 1       // Digital Command Control (model railroad)
 
-// Board Type
-// **********
-
-#define BOARD_TYPE_UNO		1
-#define BOARD_TYPE_MKR		2
-#define BOARD_TYPE_FEATHER	3
-#define BOARD_TYPE_FIREFLY	4
-#define BOARD_TYPE_FLIPPER	5
-
-#define BOARD_TYPE			BOARD_TYPE_UNO
-
-// MCU Type
-// ********
-
-#define MCU_TYPE		"STM32WB"
-#define BOARD 			"Nucleo"
-#define RAM_FLASH_SIZE	"63/128"
-
-// Greeting Message
-// ****************
-
-#ifdef DEBUG
-#define MECRISP_CUBE_TAG "1.7.0 deb"
-#else
-#define MECRISP_CUBE_TAG "1.7.0 rel"
-#endif
-
-#define MECRISP_CUBE_VERSION "Mecrisp-Cube " MECRISP_CUBE_TAG " for " MCU_TYPE " " BOARD ", " RAM_FLASH_SIZE " KiB RAM/FLASH dictionary (C) 2026 peter@spyr.ch\n"
-#define RC_LOCAL "0:/etc/rc.local"
-
-#define FORTH_CALCULATOR "4TH Calculator\n--------------\n"
+#include "mecrisp.h"
 
 /* if asserts are not required set define to 0 */
 #define CFG_ASSERT_ON	1
@@ -643,6 +598,7 @@ typedef enum
  * This shall be set to 0 in a final product
  *
  */
+ // this solves the the startup problem with CPU2
 #define CFG_HW_RESET_BY_FW         1
 
 /**
@@ -779,7 +735,7 @@ typedef enum
   CFG_LPM_RTSPI,
   CFG_LPM_UART_TX,
   CFG_LPM_UART_RX,
-#if DCC == 1
+#if MECRISP_DCC == 1
   CFG_LPM_DCC,
 #endif
   /* USER CODE END CFG_LPM_Id_t */
