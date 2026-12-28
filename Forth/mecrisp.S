@@ -461,17 +461,6 @@ Forth:
 // store data stack bottom address to user variable S0
 	ldr		r0, =datenstackanfang
 	str		r0, [r2, #user_hook_qkey]
-#if MECRISP_DEFAULT_TERMINAL == MECRISP_CRS_TERMINAL
-	ldr		r0,	=crs_emit
-	str		r0, [r2, #user_hook_emit]
-	ldr		r0,	=crs_key
-	str		r0, [r2, #user_hook_key]
-	ldr		r0,	=crs_qemit
-	str		r0, [r2, #user_hook_qemit]
-	ldr		r0,	=crs_qkey
-	str		r0, [r2, #user_hook_qkey]
-#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CDC_NULL_TERMINAL
-	str		r0, [r2, #user_S0]
 
 // set user variables attr and argument to 0
 	ldr		r0, =0
@@ -484,7 +473,16 @@ Forth:
 	str		r0, [r2, #user_stderr]
 
 // set default hooks for terminal
-#elif	MECRISP_DEFAULT_TERMINAL == MECRISP_UART_TERMINAL
+#if MECRISP_DEFAULT_TERMINAL == MECRISP_CRS_TERMINAL
+	ldr		r0,	=crs_emit
+	str		r0, [r2, #user_hook_emit]
+	ldr		r0,	=crs_key
+	str		r0, [r2, #user_hook_key]
+	ldr		r0,	=crs_qemit
+	str		r0, [r2, #user_hook_qemit]
+	ldr		r0,	=crs_qkey
+	str		r0, [r2, #user_hook_qkey]
+#elif MECRISP_DEFAULT_TERMINAL == MECRISP_UART_TERMINAL
 	ldr		r0,	=serial_emit
 	str		r0, [r2, #user_hook_emit]
 	ldr		r0,	=serial_key
@@ -501,15 +499,6 @@ Forth:
 	ldr		r0,	=cdc_qemit
 	str		r0, [r2, #user_hook_qemit]
 	ldr		r0,	=cdc_qkey
-	str		r0, [r2, #user_hook_qkey]
-#elif MECRISP_DEFAULT_TERMINAL == MECRISP_CRS_TERMINAL
-	ldr		r0,	=crs_emit
-	str		r0, [r2, #user_hook_emit]
-	ldr		r0,	=crs_key
-	str		r0, [r2, #user_hook_key]
-	ldr		r0,	=crs_qemit
-	str		r0, [r2, #user_hook_qemit]
-	ldr		r0,	=crs_qkey
 	str		r0, [r2, #user_hook_qkey]
 #elif MECRISP_DEFAULT_TERMINAL == MECRISP_CDC_NULL_TERMINAL
 	ldr		r0,	=null_emit
