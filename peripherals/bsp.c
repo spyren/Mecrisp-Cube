@@ -135,7 +135,7 @@ const char BSP_Modules[] = "  * BSP drivers: " OLED MIP LCDISPLAY PLEX EPD QUAD 
 
 extern TIM_HandleTypeDef htim2;
 
-// Hardware resourcesMECRISP_PPP
+// Hardware resources
 // ******************
 extern TIM_HandleTypeDef htim1;
 
@@ -649,7 +649,6 @@ int BSP_getDigitalPort(void) {
  *      state         0/1
  *  @return
  *      none
- *ForthCalculator
  */
 void BSP_setDigitalPin(int pin_number, int state) {
 	// only one thread is allowed to use the digital port
