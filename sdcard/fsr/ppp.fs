@@ -538,6 +538,8 @@ task ppp-menu&
 
 : dc-throttle ( -- ) \ control the PWM pins
   speed@
+  dup 10 < if drop 0 then     \ below 10 (1%) is considered as 0
+  dup 990 > if drop 1000 then \ over 990 (99%) is considered as 1000
   direction @ if
     \ forward
     brake @ if
