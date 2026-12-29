@@ -204,6 +204,10 @@ For developers:
 [kicad schematic](kicad/pocket_power_pack.kicad_sch)
 ![](img/pocket_power_pack.svg) 
 
+##### 2 Cell Power Pack
+[kicad schematic](kicad/pocket_power_pack_2s.kicad_sch)
+![](img/pocket_power_pack_2s.svg) 
+
 #### Cut the perfboard for the Base Board
 Cut the perfboard to 3" x 2" (76.5 x 51.5 mm) dimension or 30 x 20 pads. Cut out corners (3 x 3 1/10"),
 ![](img/ppp-pcb.jpg) 
