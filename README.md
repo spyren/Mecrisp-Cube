@@ -372,7 +372,7 @@ $ <b>cubepgmcli -c port=USB1 -d Release/MecrispCube.bin 0x8000000 </b>
 $ <b>cubepgmcli -c port=USB1 -ob displ</b>
 </pre>
 
-BTW you can flash the Nucleo Board in the same way. 
+BTW you can flash the Nucleo Board in the same way (I propose to use the ST-LINK interface `-c port=swd`). 
 
 
 ### Update BLE Stack
@@ -381,23 +381,28 @@ You can find the BLE Stack and FUS in
 [STM32CubeWB](https://www.st.com/en/embedded-software/stm32cubewb.html)
 or from [GitHub](https://github.com/STMicroelectronics/STM32CubeWB), 
 in the directory `Projects/STM32WB_Copro_Wireless_Binaries`. 
-At time of writing the FUS is Version 1.2.0, the stack v1.17.3. The STM32CubeProgrammer is v2.14.0.
+At time of writing the FUS is Version 2.2.0, the stack v1.24.0. The STM32CubeProgrammer is v2.22.0.
 
 Nucleo board: Using USB_USER interface and the built-in bootloader (activate with jumper between CN7.5 and CN7.7)
 <pre>
 $ <b>alias cubepgmcli='/opt/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'</b>
-$ <b>cd STM32Cube_FW_WB_V1.14.1/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x</b>
+$ <b>cd STM32Cube_FW_WB_V1.24.0/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x</b>
 $ <b>cubepgmcli -c port=USB1 -fwdelete</b>
+<pre>
+optional (newer chips have already FUS V2.2.0)
+<pre>
 $ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_FUS_fw.bin 0x080EC000 firstinstall=0</b>
-$ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_FUS_fw_for_fus_0_5_3.bin 0x080EC000 firstinstall=0</b>
-$ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin 0x080CB000 firstinstall=1</b>
-</pre>
+<pre>
+
+<pre>
+$ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1</b>
+<pre>
 
 Alternate way to erase the flash memory (change the Memory Read Protection from Level 1 to level 0):
 <pre>
 $ <b>cubepgmcli -c port=swd -ob rdp=0xbb</b>
 $ <b>cubepgmcli -c port=swd -rdu</b>
-</pre>
+<pre>
 
 
 ## Versioning
