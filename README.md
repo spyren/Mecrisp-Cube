@@ -347,8 +347,13 @@ boot-loader. This bootloader works via USB.
 
 ```
 cubepgmcli -c port=USB1 -e [0 191]
-cubepgmcli -c port=USB1 -d MecrispCube.bin 0x8000000
+cubepgmcli -c port=USB1 -d MecrispCubeFS.bin 0x8000000
 cubepgmcli -c port=USB1 -ob displ
+```
+Alternate way to erase the flash memory (change the Memory Read Protection from Level 1 to level 0):
+```
+cubepgmcli -c port=swd -ob rdp=0xbb
+cubepgmcli -c port=swd -rdu
 ```
 
 BTW you can flash the Nucleo Board in the same way (I propose to use the ST-LINK interface `-c port=swd`). 
@@ -358,7 +363,7 @@ BTW you can flash the Nucleo Board in the same way (I propose to use the ST-LINK
 Using the in-circuit debugger and programmer ST-LINK (the Nucleo board has the ST-LINK built-in) 
 ```
 cubepgmcli -c port=swd -e [0 191]
-cubepgmcli -c port=swd -d MecrispCube.bin 0x8000000
+cubepgmcli -c port=swd -d MecrispCubeFS.bin 0x8000000
 cubepgmcli -c port=swd -ob displ
 ```
 
@@ -392,12 +397,9 @@ cubepgmcli -c port=swd -fwupgrade stm32wb5x_FUS_fw.bin firstinstall=0
 Update the BLE stack
 ```
 cubepgmcli -c port=swd -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1
+```
 
-Alternate way to erase the flash memory (change the Memory Read Protection from Level 1 to level 0):
-```
-$ <b>cubepgmcli -c port=swd -ob rdp=0xbb</b>
-$ <b>cubepgmcli -c port=swd -rdu</b>
-```
+After updating the stack with ST-LINK you have to flash the firmware again.
 
 
 ### openOCD
