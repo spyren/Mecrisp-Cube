@@ -329,7 +329,7 @@ Alternate ways to flash Mecrisp-Cube to the target. For the easy way see
 ### Nucleo Board
 
 Connect Nucleo's ST-LINK USB to you PC. Erase the flash e.g. by `openOCD`, 
-we use 768 KiB %ICON{right}% 192 sectors. 
+we use 768 KiB (192 sectors à 4 KiB). 
 <pre>
 $ <b>telnet localhost 4444</b>
 Trying ::1...
