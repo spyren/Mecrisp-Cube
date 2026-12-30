@@ -1,6 +1,6 @@
 ![ppp](img/ppp-header.jpg)
 
-# Pocket Power Pack (Mecrisp-Cube ppp branch)
+# Pocket Power Pack
 
 Model railroading on the go. A battery operated power pack gives you the opportunity to take your model railroad with you. 
 No mess with outlets and cables. Build your Pocket Power Pack, get some sectional track, a locomotive (DCC or DC) and a few cars and you are in business.
