@@ -330,11 +330,14 @@ Alternate ways to flash Mecrisp-Cube to the target. For the easy way see
 I am using here the STM32CubeProgrammer v2.22.0 CLI from 
 [STM32CubeProg](https://www.st.com/en/development-tools/stm32cubeprog.html) package. 
 For easier handling I define an `alias`.
-<pre>
-$ <b>alias cubepgmcli='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'</b>
-</pre>
+```
+$ alias cubepgmcli='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'
+```
 
 Instead of using the STM32CubeProgrammer CLI you can use the STM32CubeProgrammer GUI.
+```
+$ alias cubepgmgui='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32CubeProgrammer'
+```
 
 
 ### USB Dongle
