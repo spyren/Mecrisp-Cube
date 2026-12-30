@@ -166,7 +166,8 @@ The blue LED indicates a connection to a central device.
 
 Terminal emulator applications for PCs, e.g.:
 
- - [tio](https://github.com/tio/tio) my favourite, find your device ID with `tio -l` and connect to it `tio --map ICRNL,INLCRNL /dev/serial/by-id/sb-spyr.ch_Nucleo_550039001850503542363220-if00`
+ - [tio](https://github.com/tio/tio) my favourite, find your device ID with `tio -l` and connect to it\
+   `tio --map ICRNL,INLCRNL /dev/serial/by-id/usb-spyr.ch_Nucleo_550039001850503542363220-if00`
  - [VS Code Serial Monitor](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-serial-monitor)
  - [PuTTY](http://www.putty.org/) - Windows and Linux
  - [Tera Term](http://en.sourceforge.jp/projects/ttssh2/) - Windows
