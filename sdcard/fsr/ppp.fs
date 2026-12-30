@@ -2,7 +2,7 @@
 \      Pocket Power Pack
 \      
 \      Model railroad power pack (throttle).
-\      HW based on STM32WB55 Firefly.
+\      HW based on STM32WB55 Nucleo, Firefly.
 \  @file
 \      ppp.fs
 \  @author
@@ -37,7 +37,15 @@ maxmenu-dcc variable maxmenu
 5 variable pwmselect   \ 0 0.5 kHz, 1 1 kHz, 2 2 kHz, 
                        \ 3 4 kHz,   4 8 kHz, 5 16 kHz, 6 32 kHz
 0 variable display-off
- 
+
+10  variable throttle-refresh-time 
+100 variable display-refresh-time
+
+\ Irail array
+100 constant #Irail
+#Irail cells buffer: Irails
+0 variable Irail#
+0.9021878e variable *Irail
 
 \ slots array
 4 constant #SLOT
@@ -81,27 +89,54 @@ maxmenu-dcc variable maxmenu
 : Vusb (  -- r ) \ USB voltage 
   vref@ s>f 1k f/              \ Vref
   4 apin@ s>f 1e 4096e f/ f* f* \ V measure
-  2e f*                          \ 1/2 voltage divider
+  2.0e f*                        \ 1/2 voltage divider
 ;
 
 : Vrail (  -- r ) \ rail voltage 
-  vref@ s>f 1k f/              \ Vref
-  2 apin@ s>f 1e 4096e f/ f* f* \ V measure
-  10k f/ 68k 10k f+ f*           \ 68 k 10 k voltage divider
+  vref@ s>f 1k f/                \ Vref
+  2 apin@ s>f 1.0e 4096e f/ f* f* \ V measure
+  10k f/ 68k 10k f+ f*             \ 68 k 10 k voltage divider
 ;
 
 : Vlipo (  -- r ) \ LiPo voltage 0
   vref@ s>f 1k f/              \ Vref
   1 apin@ s>f 1e 4096e f/ f* f* \ V measure
-  2e f*                          \ 1/2 voltage divider
+  2.0e f*                          \ 1/2 voltage divider
 ;
 
 : Irail ( -- r ) \ rail current [A]
-  vref@ s>f 1k f/              \ Vref
-  3 apin@ s>f 1e 4096e f/ f* f* \ V measure -> A
-  1.25e f*                       \ correction factor
+  0.0e
+  #Irail 0 do
+    \ sum all elements
+    i cells Irails + @
+    f+
+  loop
+  #Irail s>f f/ \ average
 ;
 
+: +Irail ( --  ) \ increment Irail#
+  Irail# dup @ 1+ 
+  dup #Irail >= if 
+    drop 0 
+  then 
+  swap ! 
+;
+
+: 0Irail ( --  ) \ set all Irails elements to 0.0e
+  0.0e
+  #Irail 0 do
+    dup i cells Irails + !
+  loop
+  drop
+ ;
+
+: Irail! ( --  ) \ update current Irail element
+  vref@ s>f 1k f/                \ Vref
+  3 apin@ s>f 1.0e 4096e f/ f* f* \ V measure -> A
+  *Irail @ f*                       \ correction factor
+  Irail# @ cells Irails + !         \ save Irail value
+  +Irail
+;
 
 \ Manage display
 \ **************
@@ -343,7 +378,7 @@ maxmenu-dcc variable maxmenu
   else
     .dc-menu
   then
- ;
+;
 
 : ppp-display ( -- )  \ display throttle infos every 100 ms till button is pressed
   oledframe
@@ -354,7 +389,7 @@ maxmenu-dcc variable maxmenu
      .Irail 
      .menu
      oledupdate
-     100 osDelay drop
+     display-refresh-time @ osDelay drop
   button? until
   >term
 ;
@@ -567,9 +602,11 @@ task ppp-menu&
 ;
 
 : throttle ( -- ) \ control the speed, update every 10 ms (task)
+  0Irail
   begin
-    10 osdelay drop
+    throttle-refresh-time @ osdelay drop
     dcc @ if dcc-throttle else dc-throttle then
+    Irail!
   again
 ;
 
