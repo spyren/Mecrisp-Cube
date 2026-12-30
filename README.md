@@ -323,7 +323,7 @@ Append `?ts=4` to the URL to change the tab-size.
 ## Flash Mecrisp-Cube to the Target
 
 Alternate ways to flash Mecrisp-Cube to the target. For the easy way see 
-MecrispCubeWB#Prerequisites. 
+#prerequisites. 
 
 
 ### Nucleo Board
