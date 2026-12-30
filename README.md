@@ -331,12 +331,12 @@ I am using here the STM32CubeProgrammer v2.22.0 CLI from
 [STM32CubeProg](https://www.st.com/en/development-tools/stm32cubeprog.html) package. 
 For easier handling I define an `alias`.
 ```
-$ alias cubepgmcli='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'
+alias cubepgmcli='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'
 ```
 
 Instead of using the STM32CubeProgrammer CLI you can use the STM32CubeProgrammer GUI.
 ```
-$ alias cubepgmgui='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32CubeProgrammer'
+alias cubepgmgui='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32CubeProgrammer'
 ```
 
 
@@ -345,22 +345,22 @@ $ alias cubepgmgui='sudo /usr/local/STMicroelectronics/STM32Cube/STM32CubeProgra
 The USB Dongle does not have a ST-Link interface, but the STM32WB has a built-in 
 boot-loader. This bootloader works via USB. 
 
-<pre>
-$ <b>cubepgmcli -c port=USB1 -e [0 191]</b>
-$ <b>cubepgmcli -c port=USB1 -d MecrispCube.bin 0x8000000 </b>
-$ <b>cubepgmcli -c port=USB1 -ob displ</b>
-</pre>
+```
+cubepgmcli -c port=USB1 -e [0 191]
+cubepgmcli -c port=USB1 -d MecrispCube.bin 0x8000000
+cubepgmcli -c port=USB1 -ob displ
+```
 
 BTW you can flash the Nucleo Board in the same way (I propose to use the ST-LINK interface `-c port=swd`). 
 
 ### Nucleo Board (ST-LINK)
 
 Using the in-circuit debugger and programmer ST-LINK (the Nucleo board has the ST-LINK built-in) 
-<pre>
-$ <b>cubepgmcli -c port=swd -e [0 191]</b>
-$ <b>cubepgmcli -c port=swd -d Release/MecrispCube.bin 0x8000000 </b>
-$ <b>cubepgmcli -c port=swd -ob displ</b>
-</pre>
+```
+cubepgmcli -c port=swd -e [0 191]
+cubepgmcli -c port=swd -d MecrispCube.bin 0x8000000
+cubepgmcli -c port=swd -ob displ
+```
 
 ### Update BLE Stack
  	
@@ -369,31 +369,35 @@ You can find the BLE Stack and FUS in
 or from [GitHub](https://github.com/STMicroelectronics/STM32CubeWB), 
 in the directory `Projects/STM32WB_Copro_Wireless_Binaries`. 
 At time of writing the FUS is Version 2.2.0, the stack v1.24.0. 
+```
+cd STM32Cube_FW_WB_V1.24.0/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x
+```
 
 Nucleo board: Using USB_USER interface and the built-in bootloader (activate with jumper between CN7.5 and CN7.7).
 The Dongle has only the USB interface.
-<pre>
-$ <b>alias cubepgmcli='/opt/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'</b>
-$ <b>cd STM32Cube_FW_WB_V1.24.0/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x</b>
-<i>optional (newer chips have already FUS V2.2.0)
-$ cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_FUS_fw.bin 0x080EC000 firstinstall=0</i>
-$ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1</b>
-</pre>
+optional (newer chips have already FUS V2.2.0)
+```
+cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_FUS_fw.bin firstinstall=0
+```
+Update the BLE stack
+```
+cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1
+```
 
 Using the in-circuit debugger and programmer ST-LINK (the Nucleo board has the ST-LINK built-in) 
-<pre>
-$ <b>alias cubepgmcli='/opt/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'</b>
-$ <b>cd STM32Cube_FW_WB_V1.24.0/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x</b>
-<i>optional (newer chips have already FUS V2.2.0)
-$ cubepgmcli -c port=swd -fwupgrade stm32wb5x_FUS_fw.bin 0x080EC000 firstinstall=0</i>
-$ <b>cubepgmcli -c port=swd -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1</b>
-</pre>
+optional (newer chips have already FUS V2.2.0)
+```
+cubepgmcli -c port=swd -fwupgrade stm32wb5x_FUS_fw.bin firstinstall=0
+```
+Update the BLE stack
+```
+cubepgmcli -c port=swd -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1
 
 Alternate way to erase the flash memory (change the Memory Read Protection from Level 1 to level 0):
-<pre>
+```
 $ <b>cubepgmcli -c port=swd -ob rdp=0xbb</b>
 $ <b>cubepgmcli -c port=swd -rdu</b>
-</pre>
+```
 
 
 ### openOCD
