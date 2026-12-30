@@ -388,21 +388,22 @@ Nucleo board: Using USB_USER interface and the built-in bootloader (activate wit
 $ <b>alias cubepgmcli='/opt/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI'</b>
 $ <b>cd STM32Cube_FW_WB_V1.24.0/Projects/STM32WB_Copro_Wireless_Binaries/STM32WB5x</b>
 $ <b>cubepgmcli -c port=USB1 -fwdelete</b>
-<pre>
+</pre>
+
 optional (newer chips have already FUS V2.2.0)
 <pre>
 $ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_FUS_fw.bin 0x080EC000 firstinstall=0</b>
-<pre>
+</pre>
 
 <pre>
 $ <b>cubepgmcli -c port=USB1 -fwupgrade stm32wb5x_BLE_Stack_full_fw.bin firstinstall=1</b>
-<pre>
+</pre>
 
 Alternate way to erase the flash memory (change the Memory Read Protection from Level 1 to level 0):
 <pre>
 $ <b>cubepgmcli -c port=swd -ob rdp=0xbb</b>
 $ <b>cubepgmcli -c port=swd -rdu</b>
-<pre>
+</pre>
 
 
 ## Versioning
