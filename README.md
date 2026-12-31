@@ -171,13 +171,14 @@ I set the putty terminal configuration to
 
 The greeting screen should apear after startup:
 ```
-Mecrisp-Cube 1.6.1 deb for STM32WB Nucleo, 63/128 KiB RAM/FLASH dictionary (C) 2024 peter@spyr.ch
+Mecrisp-Cube 1.7.1 deb for STM32WB Nucleo, 63/128 KiB RAM/FLASH dictionary (C) 2026 peter@spyr.ch
   * Mecrisp-Stellaris RA 2.5.4 by Matthias Koch. 
-  * Firmware Package STM32Cube FW_WB V1.17.3, BLE Stack 5.3 (C) 2023 STMicroelectronics 
-  * CMSIS-RTOS V2 FreeRTOS wrapper, FreeRTOS Kernel V10.3.1 (C) 2020 Amazon.com
+  * Firmware Package STM32Cube FW_WB V1.24.0, BLE Stack 5.4 (C) 2025 STMicroelectronics 
+  * CMSIS-RTOS V2 FreeRTOS wrapper, FreeRTOS Kernel V10.6.2 (C) 2021 Amazon.com
   * FatFs for internal flash and microSD - Generic FAT fs module  R0.12c (C) 2017 ChaN
   * tiny vi - part of BusyBox (C) 2000, 2001 Sterling Huxley
-  * TinyUSB CDC, MSC v0.16.0 (C) 2023, hathach (tinyusb.org)Mecrisp-Stellaris RA 2.5.4 by Matthias Koch.
+  * TinyUSB CDC, MSC v0.16.0 (C) 2023, hathach (tinyusb.org)
+  * BSP drivers: OLED PLEX FPU BUTTON_SIMPLE DCC 
 
 include 0:/etc/rc.local
 ```
