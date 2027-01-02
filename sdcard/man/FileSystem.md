@@ -88,6 +88,8 @@ to write to other devices like OLED, LCD, file etc.
 >lcd      ( -- a1 a2 )       redirection to LCD
 
 >plex     ( -- a1 a2 )       redirection to plex LED display
+
+>null     ( -- a1 a2 )       redirection to the null device
 ```
 
 ## Interpreter Directives
