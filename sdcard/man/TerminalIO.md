@@ -54,6 +54,7 @@ hook-emit
 uart         ( -- )         redirect console to serial interface (UART)
 cdc          ( -- )         redirect console to USB-CDC
 crs          ( -- )         redirect console to BLE CRS
+null         ( -- )         redirect console output to the null device
 ```
 
 ```forth
