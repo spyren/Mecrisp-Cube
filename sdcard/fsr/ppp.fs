@@ -30,7 +30,7 @@ CR .( ppp.fs loading ... )
 maxmenu-dcc variable maxmenu
 0 variable power       \ power off
 1 variable dcc         \ 0 DC, 1 DCC
-0 variable command     \ 0 no, 1 CDC, 2 SER, 3 BLE  DCC-EX interface
+1 variable command     \ 0 no, 1 CDC, 2 SER, 3 BLE  DCC-EX interface
 1 variable direction   \ 1 forward, 0 reverse
 1 variable brake       \ 1 brake
 0 variable speed       \ 0 off, 1000 max
@@ -161,7 +161,7 @@ maxmenu-dcc variable maxmenu
   ." I " Irail f. ." A"
 ;
 
-: u.pwm ( u -- ) \ print PWM
+: u.pwm ( u -- ) \ print PWMcommand
   dup 10 < if
     u.   ." %    "
   else
@@ -207,7 +207,7 @@ maxmenu-dcc variable maxmenu
   0 oledfont
   0 6 oledpos!
    \ 012345678901234567890
-  ." Rail Mode CMD Display" 
+  ." Rail Mode CMD  Displ" 
   power @ if 
   ." [ON] "
    else
@@ -217,12 +217,12 @@ maxmenu-dcc variable maxmenu
        ." [DCC] " 
   else ." [DC]C " then 
   command @ case 
-    0 of     ." no  " endof
-    1 of     ." CDC " endof
-    2 of     ." SER " endof
-    2 of     ." BLE " endof
+    0 of     ." no   " endof
+    1 of     ." CDC  " endof
+    2 of     ." SER  " endof
+    3 of     ." BLE  " endof
   endcase
-                 ." DARK "
+                  ." DARK "
 ;
 
 : .BRK ( -- )

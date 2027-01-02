@@ -8,9 +8,6 @@
 #ifndef INC_USB_CDC_H_
 #define INC_USB_CDC_H_
 
-#define CDC_CONNECTED		0x01
-#define CDC_DISCONNECTED	0x02
-
 extern osMessageQueueId_t CDC_RxQueueId;
 extern osThreadId_t CDC_ThreadID;
 
@@ -20,5 +17,8 @@ int CDC_RxReady(void);
 int CDC_putc(int c);
 int CDC_TxReady(void);
 int CDC_putkey(const char c);
+void CDC_connect();
+void CDC_disconnect();
+
 
 #endif /* INC_USB_CDC_H_ */

@@ -124,7 +124,7 @@
 // Start-Up Script
 // ***************
 
-#define MECRISP_RC_LOCAL            0
+#define MECRISP_RC_LOCAL            1
 #define MECRISP_RC_LOCAL_FILE       "0:/etc/rc.local"
 
 

@@ -74,13 +74,20 @@ static const osMessageQueueAttr_t cdc_RxQueue_attributes = {
 		.name = "CDC_RxQueue"
 };
 
-osEventFlagsId_t CDC_EvtFlagsID;
-
+static osMutexId_t CDC_MutexID;
+static const osMutexAttr_t CDC_MutexAttr = {
+		NULL,				// no name required
+		osMutexPrioInherit,	// attr_bits
+		NULL,				// memory for control block
+		0U					// size for control block
+};
 
 // Private Variables
 // *****************
 #define TX_BUFFER_SIZE 64
 static uint8_t tx_buffer[TX_BUFFER_SIZE];
+int connected = FALSE;
+
 
 // Public Functions
 // ****************
@@ -99,12 +106,39 @@ void CDC_init(void) {
 	// creation of RxQueue
 	CDC_RxQueueId = osMessageQueueNew(2048, sizeof(uint8_t), &cdc_RxQueue_attributes);
 	ASSERT_fatal(CDC_RxQueueId != NULL, ASSERT_QUEUE_CREATION, __get_PC());
+	CDC_MutexID = osMutexNew(&CDC_MutexAttr);
+	ASSERT_fatal(CDC_MutexID != NULL, ASSERT_MUTEX_CREATION, __get_PC());
 
 	// creation of CDC_Thread
 	CDC_ThreadID = osThreadNew(cdc_thread, NULL, &cdc_thread_attributes);
 	ASSERT_fatal(CDC_ThreadID != NULL, ASSERT_THREAD_CREATION, __get_PC());
 }
 
+
+/**
+ *  @brief
+ *		CDC USB is connected
+ *  @return
+ *      None
+ */
+void CDC_connect() {
+	osMutexAcquire(CDC_MutexID, osWaitForever);
+	connected = TRUE;
+	osMutexRelease(CDC_MutexID);
+}
+
+
+/**
+ *  @brief
+ *		CDC USB is disconnected
+ *  @return
+ *      None
+ */
+void CDC_disconnect() {
+	osMutexAcquire(CDC_MutexID, osWaitForever);
+	connected = FALSE;
+	osMutexRelease(CDC_MutexID);
+}
 
 /**
  *  @brief
@@ -215,10 +249,6 @@ static void cdc_thread(void *argument) {
 	uint8_t c;
 	int count, avail, i;
 
-	// blocked till USB_CDC is connected
-	osThreadFlagsWait(CDC_CONNECTED, osFlagsWaitAny, osWaitForever);
-	osDelay(200);
-
 	// Infinite loop
 	for(;;) {
 		// blocked till a character is in the Tx queue
@@ -230,28 +260,35 @@ static void cdc_thread(void *argument) {
 				// CDC buffer size
 				count = TX_BUFFER_SIZE;
 			}
-			avail = tud_cdc_write_available();
-			if (avail == 0) {
-				// CDC buffer is full, wait till at least 1 element is available
-				do {
-					osDelay(2);
-					avail = tud_cdc_write_available();
-				} while (avail == 0);
-			}
-			if (avail < count) {
-				// send only available elements
-				count = avail;
-			}
-			for (i=1; i < count; i++) {
-				osMessageQueueGet(CDC_TxQueueId, &c, 0, 0);
-				tx_buffer[i] = c;
-			}
-			tud_cdc_write(tx_buffer, count);
-	        tud_cdc_write_flush();
-		} else {
-			// can't write to the queue
-			Error_Handler();
-		}
+            if (connected) {
+                avail = tud_cdc_write_available();
+                if (avail == 0) {
+                    // CDC buffer is full, wait till at least 1 element
+                    // is available
+                    do {
+                        osDelay(2);
+                        avail = tud_cdc_write_available();
+                    } while (avail == 0);
+                }
+                if (avail < count) {
+                    // send only available elements
+                    count = avail;
+                }
+                for (i = 1; i < count; i++) {
+                    osMessageQueueGet(CDC_TxQueueId, &c, 0, 0);
+                    tx_buffer[i] = c;
+                }
+                tud_cdc_write(tx_buffer, count);
+                tud_cdc_write_flush();
+
+            } else {
+				// not connected
+            }
+        } else {
+            // can't write to the queue
+            Error_Handler();
+         
+        }
 	}
 }
 

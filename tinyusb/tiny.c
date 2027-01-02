@@ -159,11 +159,11 @@ void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts) {
 
 	if (dtr) {
 		// Terminal connected
-		osThreadFlagsSet(CDC_ThreadID, CDC_CONNECTED);
+		CDC_connect();
 		TINY_tud_cdc_connected = TRUE;
 	} else {
 		// Terminal disconnected
-		osThreadFlagsSet(CDC_ThreadID, CDC_DISCONNECTED);
+		CDC_disconnect();
 		TINY_tud_cdc_connected = FALSE;
 	}
 }
