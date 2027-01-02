@@ -4,6 +4,6 @@ cr .( include 0:/etc/rc.local ) cr
 watchdog? [IF] .( Watchdog has bitten, # bites: ) watchdog# . cr [THEN]
 assert? [IF] assert# . .( Assertations since cold startup, last one: ) assert@ drop .assert cr [THEN]
 
-\ include /fsr/start-ppp.fs
+include /fsr/start-ppp.fs
 \ include /fsr/calculator.fs
 

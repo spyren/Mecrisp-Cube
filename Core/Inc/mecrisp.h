@@ -43,7 +43,7 @@
 // **********
 
 #define MECRISP_BOARD_TYPE_NUCLEO 	1       // Nucleo and Dongle
-#define MECRISP_BOARD_TYPE_DISCO	2       // Discovery (WB5M) 
+#define MECRISP_BOARD_TYPE_DISCO	  2       // Discovery (WB5M) 
 #define MECRISP_BOARD_TYPE_FEATHER	3       // Feather
 #define MECRISP_BOARD_TYPE_FIREFLY	4       // Firefly
 #define MECRISP_BOARD_TYPE_FLIPPER	5       // Flipper Zero
@@ -56,9 +56,9 @@
 // *******************
 
 #define MECRISP_UART_TERMINAL 		1       // Serial Port
-#define MECRISP_CDC_TERMINAL		2       // USB-CDC
-#define MECRISP_CRS_TERMINAL		3       // BLE CR-Service
-#define MECRISP_CDC_NULL_TERMINAL	4	    // cdc-key and null-emit
+#define MECRISP_CDC_TERMINAL		  2       // USB-CDC
+#define MECRISP_CRS_TERMINAL		  3       // BLE CR-Service
+#define MECRISP_CDC_NULL_TERMINAL	4	      // cdc-key and null-emit
 
 #define MECRISP_DEFAULT_TERMINAL    MECRISP_CDC_TERMINAL
 
@@ -67,9 +67,9 @@
 // *************************
 
 #define MECRISP_OLED                1       // OLED display
-#define MECRISP_MIP                 0   	// MIP display
+#define MECRISP_MIP                 0   	  // MIP display
 #define MECRISP_LCDISPLAY           0       // LCD display
-#define MECRISP_PLEX                1   	// PLEX display
+#define MECRISP_PLEX                1   	  // PLEX display
 #define MECRISP_EPD                 0       // EPD display
 #define MECRISP_QUAD                0       // QUAD display
 #define MECRISP_FPU_IP              1       // Floating Point Unit
@@ -92,7 +92,7 @@
 #endif
 
 #define MECRISP_BOARD_TYPE_NUCLEO 	1       // Nucleo and Dongle
-#define MECRISP_BOARD_TYPE_DISCO	2       // Discovery (WB5M) 
+#define MECRISP_BOARD_TYPE_DISCO	  2       // Discovery (WB5M) 
 #define MECRISP_BOARD_TYPE_FEATHER	3       // Feather
 #define MECRISP_BOARD_TYPE_FIREFLY	4       // Firefly
 #define MECRISP_BOARD_TYPE_FLIPPER	5       // Flipper Zero

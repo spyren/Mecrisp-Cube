@@ -117,6 +117,18 @@ CR .( redirection.fs loading ... )
 [IFDEF] crs-emit : <crs  hook-key @   hook-key? @   ['] crs-key hook-key !     ['] crs-key? hook-key? ! ;   [THEN]
 [IFDEF] crs-emit : <>crs <crs >crs ; [THEN]
 
+
+\ null device
+\ ***********
+
+: >null ( -- addr1 addr2 )  \ redirection to null device
+  hook-emit @
+  hook-emit? @
+  ['] null-emit hook-emit !
+  ['] null-emit? hook-emit? !
+;
+
+
 \ oled display
 \ ************
 

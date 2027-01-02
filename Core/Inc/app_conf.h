@@ -149,6 +149,7 @@
 #define CFG_USE_SMPS    0
 
 /* USER CODE BEGIN Generic_Parameters */
+#define CFG_HSEM_PROCESS_ID   (11)
 
 #include "mecrisp.h"
 
@@ -488,7 +489,6 @@
  *  When set to 1, the low power mode is enable
  *  When set to 0, the device stays in RUN mode
  */
-#define CFG_LPM_SUPPORTED    0
 #ifdef DEBUG
   // debug configuration
   #define CFG_LPM_SUPPORTED    0

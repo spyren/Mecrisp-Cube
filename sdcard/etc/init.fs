@@ -32,8 +32,8 @@ include /fsr/redirection.fs
 include /fsr/memory.fs
 \ include /fsr/struct.fs
 include /fsr/control.fs
-\ include /fsr/ppp.fs
-\ include /fsr/dcc-ex.fs
+include /fsr/ppp.fs
+include /fsr/dcc-ex.fs
 
 CR 
 compiletoram? [IF] .( RAM Dictionary: ) [ELSE] .( FLASH Dictionary: ) [THEN]

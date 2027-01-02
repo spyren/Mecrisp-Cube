@@ -2,7 +2,7 @@
 \      Pocket Power Pack
 \      
 \      Model railroad power pack (throttle).
-\      HW based on STM32WB55 Nucleo, Firefly.
+\      HW based on STM32WB55 Nucleo and Firefly.
 \  @file
 \      ppp.fs
 \  @author
@@ -30,6 +30,7 @@ CR .( ppp.fs loading ... )
 maxmenu-dcc variable maxmenu
 0 variable power       \ power off
 1 variable dcc         \ 0 DC, 1 DCC
+0 variable command     \ 0 no, 1 CDC, 2 SER, 3 BLE  DCC-EX interface
 1 variable direction   \ 1 forward, 0 reverse
 1 variable brake       \ 1 brake
 0 variable speed       \ 0 off, 1000 max
@@ -206,7 +207,7 @@ maxmenu-dcc variable maxmenu
   0 oledfont
   0 6 oledpos!
    \ 012345678901234567890
-  ." Rail Mode     Display" 
+  ." Rail Mode CMD Display" 
   power @ if 
   ." [ON] "
    else
@@ -215,7 +216,13 @@ maxmenu-dcc variable maxmenu
   dcc @ if 
        ." [DCC] " 
   else ." [DC]C " then 
-             ."   -  DARK "
+  command @ case 
+    0 of     ." no  " endof
+    1 of     ." CDC " endof
+    2 of     ." SER " endof
+    2 of     ." BLE " endof
+  endcase
+                 ." DARK "
 ;
 
 : .BRK ( -- )
@@ -435,7 +442,16 @@ maxmenu-dcc variable maxmenu
       dcc @ if maxmenu-dcc else maxmenu-dc then maxmenu !
       mode-power
     endof          
-    [char] f of  endof \ not used yet
+    [char] f of   \ command interface for DCC-EX 
+     command @ case
+        0 of 1 cdc endof
+        1 of 2 uart endof
+        2 of 3 crs endof
+        3 of 0 cdc null endof
+          0 cdc null
+      endcase
+      command !
+    endof
     [char] g of  \ switch off display (dark)
       1 display-off ! oledclr oledupdate
     endof 

@@ -46,8 +46,8 @@
 #include "flash.h"
 #include "myassert.h"
 #include "stm32_lpm.h"
+#include "stm32wbxx_hal_hsem.h"
 
-#define PROCESS_ID	11
 
 // Private function prototypes
 // ***************************
@@ -196,9 +196,9 @@ int FLASH_erasePage(uint32_t Address) {
 
 int aquire_flash(uint8_t Erase) {
 
-	while (HAL_HSEM_FastTake(2)) {
-		;
-	}
+    while (HAL_HSEM_Take(CFG_HW_FLASH_SEMID, CFG_HSEM_PROCESS_ID)) {
+	    ;
+    }
 
 	ASSERT_fatal(HAL_FLASH_Unlock() != HAL_ERROR, ASSERT_FLASH_UNLOCK, 0);
 
@@ -213,18 +213,15 @@ int aquire_flash(uint8_t Erase) {
 		}
 
 		// enter critical section
-//		taskENTER_CRITICAL();
 		portENTER_CRITICAL();
 
-		if (HAL_HSEM_IsSemTaken(6)) {
+		if (HAL_HSEM_IsSemTaken(CFG_HW_BLOCK_FLASH_REQ_BY_CPU1_SEMID)) {
 			// exit critical section
-//			taskEXIT_CRITICAL();
 			portEXIT_CRITICAL();
 			continue; // busy wait
 		}
-		if (HAL_HSEM_FastTake(7)) {
+		if (HAL_HSEM_Take(CFG_HW_BLOCK_FLASH_REQ_BY_CPU2_SEMID, CFG_HSEM_PROCESS_ID)) {
 			// exit critical section
-//			taskEXIT_CRITICAL();
 			portEXIT_CRITICAL();
 			continue; // busy wait
 		}
@@ -237,10 +234,9 @@ int aquire_flash(uint8_t Erase) {
 
 int release_flash(uint8_t Erase) {
 
-	HAL_HSEM_Release(7, 0);
+	HAL_HSEM_Release(CFG_HW_BLOCK_FLASH_REQ_BY_CPU2_SEMID, CFG_HSEM_PROCESS_ID);
 
 	// exit critical section
-//	taskEXIT_CRITICAL();
 	portEXIT_CRITICAL();
 
 	while (__HAL_FLASH_GET_FLAG(FLASH_FLAG_CFGBSY)) {
@@ -253,7 +249,7 @@ int release_flash(uint8_t Erase) {
 
 	ASSERT_nonfatal(HAL_FLASH_Lock() != HAL_ERROR, ASSERT_FLASH_LOCK, 0);
 
-	HAL_HSEM_Release(2, 0);
+	HAL_HSEM_Release(CFG_HW_FLASH_SEMID, CFG_HSEM_PROCESS_ID);
 
 	return HAL_OK;
 }

@@ -216,6 +216,23 @@ crs_terminal:
 
 	pop		{pc}
 
+@------------------------------------------------------------------------------
+  Wortbirne Flag_visible, "null" @ ( -- )
+@------------------------------------------------------------------------------
+.global		null_terminal
+null_terminal:
+	push	{lr}
+	ldr		r0, =0	// current task xTaskToQuery = 0
+	mov		r1, r0	// index
+	bl		pvTaskGetThreadLocalStoragePointer
+
+	ldr		r1, =null_emit
+	str		r1, [r0, #user_hook_emit]
+
+	ldr		r1, =null_qemit
+	str		r1, [r0, #user_hook_qemit]
+
+	pop		{pc}
 
 .ltorg
 

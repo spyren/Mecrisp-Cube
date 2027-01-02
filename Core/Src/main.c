@@ -255,11 +255,13 @@ int main(void)
    * This prevents the CPU2 to disable the HSI48 oscillator when
    * it does not use anymore the RNG IP
    */
-  int i = 100;
-  while (LL_HSEM_1StepLock(HSEM, CFG_HW_CLK48_CONFIG_SEMID) && i > 0) {
-	  // lock failed
-	  i--;
+  int i = 100000;
+  while (HAL_HSEM_Take(CFG_HW_CLK48_CONFIG_SEMID, CFG_HSEM_PROCESS_ID)) {
+//    if (--i == 0) {
+//      break;
+//    }
   }
+
   /* USER CODE END 2 */
 
   /* Init scheduler */

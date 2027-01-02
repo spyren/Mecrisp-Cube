@@ -79,7 +79,8 @@ osEventFlagsId_t CDC_EvtFlagsID;
 
 // Private Variables
 // *****************
-static uint8_t tx_buffer[64];
+#define TX_BUFFER_SIZE 64
+static uint8_t tx_buffer[TX_BUFFER_SIZE];
 
 // Public Functions
 // ****************
@@ -225,9 +226,9 @@ static void cdc_thread(void *argument) {
 			// send the characters
 			tx_buffer[0] = c;
 			count = osMessageQueueGetCount(CDC_TxQueueId) + 1;
-			if (count > 64) {
-				// CDC buffer is 64 bytes
-				count = 64;
+			if (count > TX_BUFFER_SIZE) {
+				// CDC buffer size
+				count = TX_BUFFER_SIZE;
 			}
 			avail = tud_cdc_write_available();
 			if (avail == 0) {
